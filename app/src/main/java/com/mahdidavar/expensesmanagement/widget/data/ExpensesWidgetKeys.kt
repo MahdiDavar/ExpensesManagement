@@ -1,6 +1,7 @@
 package com.mahdidavar.expensesmanagement.widget.data
 
 import androidx.datastore.preferences.core.floatPreferencesKey
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 
@@ -11,5 +12,6 @@ object ExpensesWidgetKeys {
     val PROGRESS = floatPreferencesKey("progress")
     val LAST_TITLE = stringPreferencesKey("last_title")
     val LAST_PRICE = longPreferencesKey("last_price")
+    val LAST_INVOICE_ID = intPreferencesKey("last_invoice_id")
     val WARNING_TYPE = stringPreferencesKey("warning_type")
 }

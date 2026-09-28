@@ -14,4 +14,6 @@ class TimeViewModel @Inject constructor(
     fun getHour() = "${date.hour} : ${date.min}"
 
     fun getDayName() = date.strWeekDay
+
+    fun getMonthName() = date.strMonth
 }

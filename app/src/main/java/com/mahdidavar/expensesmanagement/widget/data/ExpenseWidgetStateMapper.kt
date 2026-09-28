@@ -19,6 +19,7 @@ class ExpenseWidgetStateMapper @Inject constructor() {
             progress = analysis.progress.progress,
             lastInvoiceTitle = lastInvoice?.subCategory ?: "",
             lastInvoicePrice = lastInvoice?.price ?: 0L,
+            lastInvoiceId = lastInvoice?.id ?: 0,
             warningType = analysis.warning.type
         )
     }
@@ -33,6 +34,7 @@ class ExpenseWidgetStateMapper @Inject constructor() {
             progress = preferences[ExpensesWidgetKeys.PROGRESS] ?: 0f,
             lastInvoiceTitle = preferences[ExpensesWidgetKeys.LAST_TITLE] ?: "",
             lastInvoicePrice = preferences[ExpensesWidgetKeys.LAST_PRICE] ?: 0L,
+            lastInvoiceId = preferences[ExpensesWidgetKeys.LAST_INVOICE_ID] ?: 0,
             warningType = preferences[ExpensesWidgetKeys.WARNING_TYPE]
                 ?.let { BudgetWarningType.valueOf(it) }
                 ?: BudgetWarningType.NORMAL

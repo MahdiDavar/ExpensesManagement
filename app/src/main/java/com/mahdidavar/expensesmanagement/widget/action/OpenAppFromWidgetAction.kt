@@ -13,9 +13,11 @@ class OpenAppFromWidgetAction : ActionCallback {
         glanceId: GlanceId,
         parameters: ActionParameters
     ) {
+        val invoiceId = parameters[WidgetInvoiceIdKey] ?:0
         val intent = Intent(context, MainActivity::class.java).apply {
             putExtra("FROM_WIDGET", true)
             putExtra("WIDGET_DESTINATION" , "LAST_INVOICE")
+            putExtra("WIDGET_INVOICE_ID" , invoiceId )
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or
                     Intent.FLAG_ACTIVITY_CLEAR_TOP
         }

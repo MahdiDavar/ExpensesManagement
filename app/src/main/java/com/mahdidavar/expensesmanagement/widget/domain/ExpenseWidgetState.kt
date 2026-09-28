@@ -9,5 +9,6 @@ data class ExpenseWidgetState(
     val progress: Float = 0f,
     val lastInvoiceTitle: String = "",
     val lastInvoicePrice: Long = 0,
+    val lastInvoiceId : Int = 0 ,
     val warningType: BudgetWarningType = BudgetWarningType.NORMAL
 )

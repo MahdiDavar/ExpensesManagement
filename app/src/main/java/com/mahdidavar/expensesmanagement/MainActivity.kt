@@ -22,6 +22,7 @@ class MainActivity : ComponentActivity() {
 
         val fromWidget = intent.getBooleanExtra("FROM_WIDGET", false)
         val widgetDestination = intent.getStringExtra("WIDGET_DESTINATION")
+        val widgetInvoiceId = intent.getIntExtra("WIDGET_INVOICE_ID" , 0)
 
 
         enableEdgeToEdge()
@@ -38,7 +39,8 @@ class MainActivity : ComponentActivity() {
                 //   containerColor = Color(0xFF0B1220)
                 SetUpNavigation(
                     fromWidget = fromWidget,
-                    widgetDestination = widgetDestination
+                    widgetDestination = widgetDestination ,
+                    widgetInvoiceId = widgetInvoiceId
                 )
             }
         }

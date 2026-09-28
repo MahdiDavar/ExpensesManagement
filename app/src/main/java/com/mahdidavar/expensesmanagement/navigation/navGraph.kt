@@ -56,13 +56,14 @@ import com.mahdidavar.expensesmanagement.ui.theme.negare
 @Composable
 fun SetUpNavigation(
     fromWidget: Boolean = false,
-    widgetDestination: String? = null
+    widgetDestination: String? = null ,
+    widgetInvoiceId : Int = 0
 ) {
     val navControlling = rememberNavController()
     NavHost(
         navController = navControlling,
         startDestination =
-            if (fromWidget) {
+            if (fromWidget && widgetDestination == "INVOICES") {
                 Routes.ShowInvoicesPage
             } else {
                 Routes.SplashPage
@@ -231,17 +232,6 @@ private fun BottomNavigationItem(text: String, icon: ImageVector, onClicked: () 
         )
     }
 }
-
-
-private fun NavController.navigateSingle(routes: String) {
-    navigate(routes) {
-        popUpTo(BtnNavScreen.Home.route) {
-            inclusive = false
-        }
-        launchSingleTop = true
-    }
-}
-
 
 /*
 @SuppressLint("UnrememberedMutableState")

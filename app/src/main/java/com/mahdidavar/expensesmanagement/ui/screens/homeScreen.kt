@@ -1,6 +1,7 @@
 package com.mahdidavar.expensesmanagement.ui.screens
 
 import android.annotation.SuppressLint
+import android.widget.Space
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -45,19 +46,23 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.glance.appwidget.lazy.LazyVerticalGrid
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import com.mahdidavar.expensesmanagement.R
+import com.mahdidavar.expensesmanagement.core.design.AppSpacing
 import com.mahdidavar.expensesmanagement.navigation.BottomNavigation
 import com.mahdidavar.expensesmanagement.navigation.Routes
 import com.mahdidavar.expensesmanagement.presentation.screens.BudgetScreen
 import com.mahdidavar.expensesmanagement.ui.theme.DarkBlue
 import com.mahdidavar.expensesmanagement.ui.theme.negare
 import com.mahdidavar.expensesmanagement.ui.theme.yekan
+import com.mahdidavar.expensesmanagement.utills.PersianDate
 import com.mahdidavar.expensesmanagement.utills.byLocate
 import com.mahdidavar.expensesmanagement.utills.byLocateAndSeparator
+import com.mahdidavar.expensesmanagement.viewModel.BudgetViewModel
 import com.mahdidavar.expensesmanagement.viewModel.ShowInvoicesViewModel
 import com.mahdidavar.expensesmanagement.viewModel.TimeViewModel
 import com.mahdidavar.expensesmanagement.viewModel.UserViewModel
@@ -68,10 +73,12 @@ val size = LocalConfiguration
 @Composable
 fun HomeScreen(
     navController: NavHostController,
-    viewModel: ShowInvoicesViewModel = hiltViewModel(),
-    userViewModel: UserViewModel = hiltViewModel()
+    timeViewModel: TimeViewModel = hiltViewModel(),
+    userViewModel: UserViewModel = hiltViewModel() ,
+    budgetViewModel: BudgetViewModel =hiltViewModel()
 ) {
-    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+   // val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val budgetState by budgetViewModel.uiState.collectAsStateWithLifecycle()
     val user by userViewModel.getUser().collectAsStateWithLifecycle(null)
     Box {
         Image(
@@ -97,9 +104,13 @@ fun HomeScreen(
                  maxInvoice = "10,000"
              )*/
             ShowUserData(username = user?.username ?: stringResource(R.string.username_default))
-            Report(uiState.totalAmount.toString())
+    //        Report(uiState.totalAmount.toString())
+            Report(
+                totalAmount = budgetState.progressUiModel.spentAmount.toString() ,
+                month = timeViewModel.getMonthName()
+                )
             ShowBills()
-            MyChartData()
+    //        MyChartData()
         }
         Box(
             modifier = Modifier
@@ -392,14 +403,11 @@ fun ShowUserData(username: String) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 10.dp, bottom = 10.dp, start = 20.dp, end = 10.dp),
+            //    .padding(top = 10.dp, bottom = 10.dp, start = 20.dp, end = 10.dp),
+                .padding(vertical = AppSpacing.SM , horizontal = AppSpacing.LG),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.Center
         ) {
-            IconButton({}) {
-                Icon(Icons.Default.MoreVert, contentDescription = null, tint = Color.White)
-            }
-            Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = username,
                     fontWeight = FontWeight.Bold,
@@ -408,6 +416,7 @@ fun ShowUserData(username: String) {
                     fontFamily = negare,
                     modifier = Modifier.padding(end = 20.dp)
                 )
+            Spacer(Modifier.width(AppSpacing.MD))
                 Surface(
                     shape = CircleShape,
                     border = BorderStroke(width = 3.dp, color = MaterialTheme.colorScheme.primary)
@@ -421,11 +430,11 @@ fun ShowUserData(username: String) {
             }
         }
     }
-}
 
 @Composable
 fun Report(
-    totalAmount: String
+    totalAmount: String ,
+    month : String
 ) {
     Card(
         modifier = Modifier
@@ -444,12 +453,27 @@ fun Report(
             verticalArrangement = Arrangement.SpaceAround,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text(
-                text = stringResource(R.string.home_report_title),
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Bold,
-                color = Color.White
-            )
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 30.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center
+            ) {
+                Text(
+                    text =  month,
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White
+                )
+                Spacer(Modifier.width(AppSpacing.XS))
+                Text(
+                    text = stringResource(R.string.home_report_title),
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White
+                )
+            }
             Row(
                 modifier = Modifier
                     .fillMaxWidth()

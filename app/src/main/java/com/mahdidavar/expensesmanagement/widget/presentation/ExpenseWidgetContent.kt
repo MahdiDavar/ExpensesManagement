@@ -4,6 +4,8 @@ import android.annotation.SuppressLint
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceModifier
+import androidx.glance.action.ActionParameters
+import androidx.glance.action.actionParametersOf
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.LinearProgressIndicator
 import androidx.glance.appwidget.action.actionRunCallback
@@ -32,6 +34,7 @@ import com.mahdidavar.expensesmanagement.ui.theme.Yellow
 import com.mahdidavar.expensesmanagement.utills.NumberFormatter.formatPrice
 import com.mahdidavar.expensesmanagement.widget.action.OpenAppFromWidgetAction
 import com.mahdidavar.expensesmanagement.widget.action.OpenWidgetAction
+import com.mahdidavar.expensesmanagement.widget.action.WidgetInvoiceIdKey
 import com.mahdidavar.expensesmanagement.widget.domain.ExpenseWidgetState
 
 @SuppressLint("RestrictedApi")
@@ -149,13 +152,17 @@ fun ExpenseWidgetContent(
         }
         if (state.lastInvoiceTitle.isNotBlank()) {
             Spacer(GlanceModifier.height(AppSpacing.XS))
-            Text(text = "آخرین هزینه--", style = TextStyle(fontSize = 14.sp))
+            Text(text = "آخرین هزینه", style = TextStyle(fontSize = 14.sp))
             Spacer(GlanceModifier.height(AppSpacing.XS))
             Row(
                 modifier = GlanceModifier
                     .fillMaxWidth()
                     .clickable(
-                        actionRunCallback<OpenAppFromWidgetAction>()
+                        onClick = actionRunCallback<OpenAppFromWidgetAction>(
+                            parameters = actionParametersOf(
+                                WidgetInvoiceIdKey to state.lastInvoiceId
+                            )
+                        )
                     )
                 ,
                 verticalAlignment = Alignment.CenterVertically,
