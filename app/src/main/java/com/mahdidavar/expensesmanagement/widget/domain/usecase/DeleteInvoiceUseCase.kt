@@ -1,11 +1,11 @@
 package com.mahdidavar.expensesmanagement.widget.domain.usecase
 
 import com.mahdidavar.expensesmanagement.db.entity.InvoicesEntity
-import com.mahdidavar.expensesmanagement.repository.InvoicesRepositoryImpl
+import com.mahdidavar.expensesmanagement.repository.InvoiceRepository
 import javax.inject.Inject
 
 class DeleteInvoiceUseCase @Inject constructor(
-    private val repository: InvoicesRepositoryImpl
+    private val repository: InvoiceRepository
 ) {
     suspend operator fun invoke(invoices: InvoicesEntity) {
         repository.deleteInvoice(invoices)

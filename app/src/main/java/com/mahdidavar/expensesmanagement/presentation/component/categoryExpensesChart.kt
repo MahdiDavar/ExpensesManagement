@@ -20,6 +20,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -27,6 +28,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.himanshoe.charty.pie.PieChart
 import com.himanshoe.charty.pie.config.LabelConfig
@@ -35,7 +38,9 @@ import com.himanshoe.charty.pie.config.PieChartStyle
 import com.himanshoe.charty.pie.data.PieData
 import com.mahdidavar.expensesmanagement.core.design.AppSpacing
 import com.mahdidavar.expensesmanagement.presentation.model.CategoryExpenses
+import com.mahdidavar.expensesmanagement.ui.theme.LocalAppColors
 import com.mahdidavar.expensesmanagement.utills.NumberFormatter.formatPrice
+import com.mahdidavar.expensesmanagement.utills.byLocate
 import kotlin.math.roundToInt
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -44,6 +49,8 @@ fun CategoryChartView(
     data: List<CategoryExpenses>,
     modifier: Modifier = Modifier
 ) {
+    val colors = LocalAppColors.current
+
     val total = remember(data) {
         data.sumOf { it.total }
     }
@@ -65,7 +72,10 @@ fun CategoryChartView(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         if (pieData.isEmpty()) {
-            Text("داده ای وجود ندارد")
+            Text(
+                text = "داده ای وجود ندارد",
+                color = colors.textSecondary
+            )
             return
         }
         PieChart(
@@ -78,10 +88,12 @@ fun CategoryChartView(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        "کل هزینه"
+                        text = "کل هزینه",
+                        color = colors.textPrimary
                     )
                     Text(
-                        text = formatPrice(total)
+                        text = formatPrice(total),
+                        color = colors.textPrimary
                     )
                 }
             },
@@ -116,19 +128,23 @@ fun CategoryChartView(
             ) {
                 CategoryItemDetail(
                     item = it,
-                    total = total
+                    total = total,
+                    textColorPrimary = colors.textPrimary,
+                    textColorSecondary = colors.textSecondary
                 )
             }
         }
     }
     selectedCategory?.let { category ->
         ModalBottomSheet(
+            containerColor = colors.surfaceVariant,
             onDismissRequest = {
                 selectedCategory = null
             }
         ) {
             CategoryDetailSheet(
-                category = category
+                category = category,
+                textColor = colors.textPrimary
             )
         }
     }
@@ -138,39 +154,51 @@ fun CategoryChartView(
 @Composable
 fun CategoryItemDetail(
     item: CategoryExpenses,
-    total: Long
+    total: Long,
+    textColorPrimary: Color,
+    textColorSecondary: Color
 ) {
     val percent = calculatePercent(value = item.total, total = total)
 
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .padding(vertical = AppSpacing.SM),
-        verticalAlignment = Alignment.CenterVertically
+    CompositionLocalProvider(
+        LocalLayoutDirection provides LayoutDirection.Rtl
     ) {
-        Box(
-            modifier = Modifier
-                .size(14.dp)
-                .background(color = item.category.color, shape = CircleShape)
-        )
-        Spacer(Modifier.width(AppSpacing.MD))
-        Icon(
-            imageVector = item.category.icon,
-            contentDescription = null,
-            tint = item.category.color,
-            modifier = Modifier.size(20.dp)
-        )
-        Spacer(Modifier.width(AppSpacing.SM))
-        Text(
-            text = item.category.title,
-            Modifier.weight(1f),
-            color = Color.Black,
-            maxLines = 1
-        )
-        Spacer(Modifier.width(AppSpacing.SM))
-        Text(text = formatPrice(item.total), color = Color.Black)
-        Spacer(Modifier.width(AppSpacing.SM))
-        Text(text = "$percent%", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .padding(vertical = AppSpacing.SM),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(14.dp)
+                    .background(color = item.category.color, shape = CircleShape)
+            )
+            Spacer(Modifier.width(AppSpacing.MD))
+            Icon(
+                imageVector = item.category.icon,
+                contentDescription = null,
+                tint = item.category.color,
+                modifier = Modifier.size(20.dp)
+            )
+            Spacer(Modifier.width(AppSpacing.SM))
+            Text(
+                text = item.category.title,
+                Modifier.weight(1f),
+                color = textColorPrimary,
+                maxLines = 1
+            )
+            Spacer(Modifier.width(AppSpacing.SM))
+            Text(
+                text = formatPrice(item.total),
+                color = textColorPrimary
+            )
+            Spacer(Modifier.width(AppSpacing.SM))
+            Text(
+                text = "$percent%".byLocate(),
+                color = textColorSecondary
+            )
+        }
     }
 }
 
@@ -186,7 +214,8 @@ fun calculatePercent(
 
 @Composable
 fun CategoryDetailSheet(
-    category: CategoryExpenses
+    category: CategoryExpenses,
+    textColor: Color
 ) {
     Column(
         modifier = Modifier
@@ -198,22 +227,25 @@ fun CategoryDetailSheet(
         Text(
             text = category.category.title,
             style = MaterialTheme.typography.headlineSmall,
-            color = Color.Black
+            color = textColor
         )
         Spacer(Modifier.height(20.dp))
-        Text(text = "مجموع هزینه", color = Color.Black)
+        Text(
+            text = "مجموع هزینه",
+            color = textColor
+        )
         Text(
             text = formatPrice(category.total),
-            color = Color.Black
+            color = textColor
         )
         Spacer(Modifier.height(20.dp))
         Text(
             text = "تعداد تراکنش",
-            color = Color.Black
+            color = textColor
         )
         Text(
             text = category.count.toString(),
-            color = Color.Black
+            color = textColor
         )
     }
 }

@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
+import androidx.room.Update
 import com.mahdidavar.expensesmanagement.db.MyDataBase
 import com.mahdidavar.expensesmanagement.db.entity.InvoicesEntity
 import com.mahdidavar.expensesmanagement.presentation.model.CategoryExpensesDB
@@ -26,8 +27,10 @@ interface InvoiceDao {
     @Query("DELETE FROM ${MyDataBase.TABLE_NAME}")
     suspend fun clearData()
 
-    @Query("DELETE FROM ${MyDataBase.TABLE_NAME} WHERE id = :id")
-    suspend fun deleteInvoiceById(id: Int)
+    @Update
+    suspend fun updateInvoice(
+        invoice: InvoicesEntity
+    ): Int
 
     @Delete
     suspend fun deleteInvoice(invoice: InvoicesEntity)

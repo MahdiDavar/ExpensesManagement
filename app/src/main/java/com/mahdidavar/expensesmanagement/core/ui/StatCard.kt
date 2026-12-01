@@ -8,49 +8,38 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.tooling.preview.Preview
-import com.mahdidavar.expensesmanagement.core.design.AppIcons
 import com.mahdidavar.expensesmanagement.core.design.AppSpacing
 import com.mahdidavar.expensesmanagement.presentation.model.StatCardModel
+import com.mahdidavar.expensesmanagement.ui.theme.LocalAppColors
 
 @Composable
 fun StatCard(
-   model: StatCardModel ,
-    modifier: Modifier = Modifier,
+    model: StatCardModel,
+    modifier: Modifier = Modifier
 ) {
-    AppCard(modifier = modifier) {
+    val colors = LocalAppColors.current
+
+    AppCard(
+        modifier = modifier,
+        background = colors.surface
+    ) {
         Icon(
             imageVector = model.icon,
             contentDescription = null,
-            tint = model.iconColor ,
+            tint = model.iconColor,
             modifier = Modifier.align(Alignment.CenterHorizontally)
         )
         Spacer(Modifier.height(AppSpacing.SM))
         Text(
-            text = model.value?:"",
+            text = model.value ?: "",
             style = MaterialTheme.typography.bodyMedium,
-            color = Color.Black
+            color = colors.textPrimary
         )
         Spacer(Modifier.height(AppSpacing.XS))
         Text(
             text = model.title,
             style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            color = colors.textSecondary
         )
     }
-}
-
-
-@Preview(showBackground = true)
-@Composable
-private fun StatCardPreview(){
-    StatCard(
-        model = StatCardModel(
-            title =  "مجموع هزینه" ,
-            value = "12,450,000",
-            icon = AppIcons.Wallet ,
-            iconColor = MaterialTheme.colorScheme.background
-        )
-    )
 }

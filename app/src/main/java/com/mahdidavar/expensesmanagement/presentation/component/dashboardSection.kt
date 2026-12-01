@@ -9,7 +9,6 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.mahdidavar.expensesmanagement.core.design.AppIcons
 import com.mahdidavar.expensesmanagement.core.design.AppSpacing
@@ -17,18 +16,22 @@ import com.mahdidavar.expensesmanagement.core.ui.SectionTitle
 import com.mahdidavar.expensesmanagement.core.ui.StatCard
 import com.mahdidavar.expensesmanagement.presentation.model.DashboardUiModel
 import com.mahdidavar.expensesmanagement.presentation.model.StatCardModel
-import com.mahdidavar.expensesmanagement.ui.theme.DarkBlue
+import com.mahdidavar.expensesmanagement.ui.theme.LocalAppColors
+import com.mahdidavar.expensesmanagement.ui.theme.Stork
 
 @Composable
 fun DashboardSection(
     model: DashboardUiModel,
     modifier: Modifier = Modifier
 ) {
+    val colors = LocalAppColors.current
+
     Column(
         modifier = modifier
     ) {
         SectionTitle(
-            title = "گزارش این ماه"
+            title = "گزارش این ماه",
+            color = colors.textPrimary
         )
         Spacer(Modifier.height(AppSpacing.MD))
         LazyVerticalGrid(
@@ -44,7 +47,7 @@ fun DashboardSection(
                         title = "مجموع هزینه ها",
                         value = model.totalExpenses,
                         icon = AppIcons.Wallet,
-                        iconColor = DarkBlue
+                        iconColor = Stork
                     )
                 )
             }
@@ -80,17 +83,4 @@ fun DashboardSection(
             }
         }
     }
-}
-
-@Preview(showBackground = true)
-@Composable
-private fun DashboardPreview() {
-    DashboardSection(
-        model = DashboardUiModel(
-            topCategory = "خوراک",
-            averageExpense = "12.500",
-            totalExpenses = "500.000",
-            invoiceCount = "15"
-        )
-    )
 }

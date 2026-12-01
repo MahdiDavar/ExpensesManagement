@@ -1,5 +1,6 @@
 package com.mahdidavar.expensesmanagement.presentation.component
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,6 +17,7 @@ import com.mahdidavar.expensesmanagement.core.ui.ErrorState
 import com.mahdidavar.expensesmanagement.core.ui.LoadingState
 import com.mahdidavar.expensesmanagement.db.utills.ChartPeriod
 import com.mahdidavar.expensesmanagement.presentation.statistics.StatisticsUiState
+import com.mahdidavar.expensesmanagement.ui.theme.LocalAppColors
 import com.mahdidavar.expensesmanagement.viewModel.ChartsViewModel
 
 @Composable
@@ -40,6 +42,8 @@ private fun StatisticContent(
     onPeriodChange: (ChartPeriod) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val colors = LocalAppColors.current
+
     when {
         uiState.isLoading -> {
             LoadingState()
@@ -53,6 +57,7 @@ private fun StatisticContent(
             LazyColumn(
                 modifier = modifier
                     .fillMaxSize()
+                    .background(color = colors.background)
                     .padding(bottom = 100.dp),
                 verticalArrangement = Arrangement.spacedBy(AppSpacing.MD),
                 contentPadding = PaddingValues(AppSpacing.MD)
@@ -66,17 +71,20 @@ private fun StatisticContent(
                     DailyChartSection(
                         dailyExpenses = uiState.dailyExpenses,
                         period = period,
-                        onPeriodChange = onPeriodChange
+                        onPeriodChange = onPeriodChange ,
+                        textColor = colors.textSecondary
                     )
                 }
                 item {
                     CategoryChartSection(
-                        categoryExpenses = uiState.categoryExpenses
+                        categoryExpenses = uiState.categoryExpenses ,
+                        textColor = colors.textSecondary
                     )
                 }
                 item {
                     MonthlyExpensesSection(
-                        monthlyExpenses = uiState.monthlyExpenses
+                        monthlyExpenses = uiState.monthlyExpenses ,
+                        textColor = colors.textSecondary
                     )
                 }
                 item {

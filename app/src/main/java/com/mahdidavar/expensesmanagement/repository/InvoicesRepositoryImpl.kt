@@ -8,6 +8,7 @@ import com.mahdidavar.expensesmanagement.presentation.model.DailyReport
 import com.mahdidavar.expensesmanagement.presentation.model.ExpensesCategory
 import com.mahdidavar.expensesmanagement.presentation.model.MonthlyExpenses
 import com.mahdidavar.expensesmanagement.utills.PersianDate
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
@@ -17,13 +18,14 @@ class InvoicesRepositoryImpl @Inject constructor(
     private val invoiceDao: InvoiceDao,
     private val date: PersianDate
 ) : InvoiceRepository {
-    fun getHour() =
-        "${date.hour} : ${date.min}"
+    private fun getHour(): String =
+        "${date.hour.toString().padStart(2, '0')}:" +
+                date.min.toString().padStart(2, '0')
 
-    fun currentDate() =
+    override fun currentDate() =
         "${date.year}/${date.month}/${date.day}"
 
-    fun currentDateNum(): Int {
+    override fun currentDateNum(): Int {
         return date.year * 10000 +
                 date.month * 100 +
                 date.day
@@ -33,25 +35,31 @@ class InvoicesRepositoryImpl @Inject constructor(
     override fun getAllInvoices() =
         invoiceDao.getAllInvoices()
 
-    suspend fun getInvoiceById(id: Int) =
-        invoiceDao.getInvoiceById(id)
+    override suspend fun getInvoiceById(id: Int): InvoicesEntity? {
+        return invoiceDao.getInvoiceById(id)
+    }
 
-    suspend fun addInvoice(
+    override suspend fun addInvoice(
         price: Long,
         category: String,
         subCategory: String,
         desc: String?,
+        time: String?,
         dateFa: String?,
         dateNum: Int?
-    ) =
-        try {
+    ): Boolean {
+        return executeInvoiceOperation("add invoice") {
             val enterInvoice = InvoicesEntity(
                 price = price,
                 category = category,
                 subCategory = subCategory,
                 des = desc,
-                time = getHour(),
-                persianDate = if (dateFa.isNullOrEmpty()) currentDate() else dateFa,
+                time = time
+                    ?.takeIf { it.isNotBlank() }
+                    ?: getHour(),
+                persianDate = dateFa
+                    ?.takeIf { it.isNotBlank() }
+                    ?: currentDate() ,
                 date = dateNum ?: currentDateNum()
             )
             Log.d(
@@ -64,35 +72,29 @@ class InvoicesRepositoryImpl @Inject constructor(
                 "invoiceDate=${enterInvoice.date}, persianDate=${enterInvoice.persianDate}"
             )
             result > 0
-        } catch (_: Exception) {
-            false
         }
+    }
 
-    suspend fun clearInvoices() =
-        try {
+    override suspend fun clearInvoices(): Boolean =
+        executeInvoiceOperation("Clear Invoices") {
             invoiceDao.clearData()
             true
-        } catch (_: Exception) {
-            false
         }
 
-    suspend fun deleteInvoiceById(id: Int) =
-        try {
-            invoiceDao.deleteInvoiceById(id)
-            true
-        } catch (_: Exception) {
-            false
+    override suspend fun updateInvoice(invoice: InvoicesEntity): Boolean {
+        return executeInvoiceOperation("update invoice") {
+            val result = invoiceDao.updateInvoice(invoice)
+            result > 0
         }
+    }
 
-    suspend fun deleteInvoice(invoice: InvoicesEntity) =
-        try {
+    override suspend fun deleteInvoice(invoice: InvoicesEntity): Boolean =
+        executeInvoiceOperation("delete invoice") {
             invoiceDao.deleteInvoice(invoice)
             true
-        } catch (_: Exception) {
-            false
         }
 
-    fun getInvoicesByRange(start: Int, end: Int) =
+    override fun getInvoicesByRange(start: Int, end: Int): Flow<List<InvoicesEntity>> =
         invoiceDao.getInvoicesByDateRange(start = start, end = end)
 
     override fun getDailyExpenses(): Flow<List<DailyReport>> =
@@ -169,5 +171,22 @@ class InvoicesRepositoryImpl @Inject constructor(
         )
     }
 
+    private suspend fun executeInvoiceOperation(
+        operation: String,
+        action: suspend () -> Boolean
+    ): Boolean {
+        return try {
+            action()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.e(
+                "INVOICE_ERROR",
+                "Failed to $operation",
+                e
+            )
+            false
+        }
+    }
 
 }

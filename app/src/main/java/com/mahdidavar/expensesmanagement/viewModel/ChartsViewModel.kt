@@ -24,7 +24,7 @@ class ChartsViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val _filter = MutableStateFlow(
-        ChartPeriod.LAST_30_DAYS
+        ChartPeriod.LAST_7_DAYS
     )
 
     val filter = _filter.asStateFlow()

@@ -18,15 +18,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.himanshoe.charty.bar.BarChart
 import com.himanshoe.charty.bar.data.BarData
 import com.himanshoe.charty.color.ChartyColor
+import com.himanshoe.charty.common.config.ChartScaffoldConfig
 import com.mahdidavar.expensesmanagement.core.design.AppSpacing
 import com.mahdidavar.expensesmanagement.presentation.model.MonthlyExpenses
-import com.mahdidavar.expensesmanagement.ui.theme.DarkBlue
-import com.mahdidavar.expensesmanagement.ui.theme.NewYellowDark
+import com.mahdidavar.expensesmanagement.ui.theme.LocalAppColors
 import com.mahdidavar.expensesmanagement.utills.NumberFormatter.formatPrice
+import com.mahdidavar.expensesmanagement.utills.byLocate
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -34,12 +37,14 @@ fun MonthlyExpensesChart(
     data: List<MonthlyExpenses>,
     modifier: Modifier = Modifier
 ) {
+    val colors = LocalAppColors.current
+
     val monthData = remember(data) {
         data.map { item ->
             BarData(
                 label = "${getMonthName(item.month)} ${item.year}",
                 value = item.total.toFloat(),
-                color = ChartyColor.Solid(DarkBlue)
+                color = ChartyColor.Solid(color = colors.primaryDark)
             )
         }
     }
@@ -54,7 +59,9 @@ fun MonthlyExpensesChart(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         if (monthData.isEmpty()) {
-            Text("اطلاعاتی وجود ندارد")
+            Text(
+                text = "اطلاعاتی وجود ندارد" ,
+                color= colors.textPrimary)
             return@Column
         }
 
@@ -63,7 +70,15 @@ fun MonthlyExpensesChart(
                 .fillMaxWidth(0.8f)
                 .height(280.dp),
             data = { monthData },
-            color = ChartyColor.Solid(NewYellowDark),
+            color = ChartyColor.Solid(color = colors.primaryDark),
+            scaffoldConfig = ChartScaffoldConfig(
+                axisColor = colors.border ,
+                gridColor = colors.border,
+                labelTextStyle = TextStyle(
+                    color = colors.textSecondary ,
+                    fontSize = 12.sp
+                )
+            ),
             onBarClick = { bar ->
                 val index = monthData.indexOfFirst {
                     it.label == bar.label
@@ -71,20 +86,19 @@ fun MonthlyExpensesChart(
                 if (index != -1) {
                     selectedMonth = data[index]
                 }
-                /*    selectedMonth = data.firstOrNull() {
-                        "${getMonthName(it.month)} ${it.year}" == bar.label
-                    }*/
             }
         )
     }
     selectedMonth?.let { month ->
         ModalBottomSheet(
+            containerColor = colors.surfaceVariant ,
             onDismissRequest = {
                 selectedMonth = null
             }
         ) {
             MonthDetailSheet(
-                month = month
+                month = month ,
+                textColor = colors.textPrimary
             )
         }
     }
@@ -111,7 +125,8 @@ fun getMonthName(month: Int): String {
 
 @Composable
 fun MonthDetailSheet(
-    month: MonthlyExpenses
+    month: MonthlyExpenses ,
+    textColor : Color
 ) {
     Column(
         modifier = Modifier
@@ -121,25 +136,28 @@ fun MonthDetailSheet(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = "${getMonthName(month.month)} ${month.year}",
+            text = "${getMonthName(month.month)} ${month.year}".byLocate() ,
             style = MaterialTheme.typography.headlineSmall,
-            color = Color.Black
+            color = textColor
         )
         Spacer(Modifier.height(AppSpacing.LG))
-        Text(text = "مجموع هزینه", color = Color.Black)
+        Text(
+            text = "مجموع هزینه",
+            color = textColor
+        )
         Text(
             text = formatPrice(month.total),
-            color = Color.Black
+            color = textColor
         )
         Spacer(Modifier.height(AppSpacing.LG))
         Text(
             text = "تعداد تراکنش",
-            color = Color.Black
+            color = textColor
         )
         Text(
-            text = month.count.toString(),
+            text = month.count.toString().byLocate(),
             style = MaterialTheme.typography.titleMedium ,
-            color = Color.Black
+            color = textColor
         )
     }
 }

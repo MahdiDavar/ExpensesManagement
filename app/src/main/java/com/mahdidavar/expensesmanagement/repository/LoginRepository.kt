@@ -7,7 +7,7 @@ import javax.inject.Inject
 class LoginRepository @Inject constructor(
     private val dataStoreManager: DataStoreManager
 ) {
-    fun saveLoginStatus() {
+    suspend fun saveLoginStatus() {
         dataStoreManager.saveData {
             it[DataStoreKey.isUserLoggedIn] = true
         }

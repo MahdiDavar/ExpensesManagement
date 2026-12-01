@@ -68,6 +68,10 @@ dependencies {
     implementation(libs.constraintlayout.compose)
     implementation(libs.charty)
     implementation(libs.appCompat)
+    implementation(libs.coil.compose)
+    implementation("androidx.core:core-splashscreen:1.2.0")
+
+
 
 
 

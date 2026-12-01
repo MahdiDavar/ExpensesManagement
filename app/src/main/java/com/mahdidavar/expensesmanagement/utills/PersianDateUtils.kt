@@ -1,6 +1,46 @@
 package com.mahdidavar.expensesmanagement.utills
 
+import java.time.LocalDate
+import java.time.temporal.ChronoUnit
+
 object PersianDateUtils {
+    private val persianEpoch = LocalDate.of(622, 3, 22)
+
+    fun toPersianDate(date: LocalDate): Int {
+        var days = ChronoUnit.DAYS.between(
+            persianEpoch,
+            date
+        ).toInt()
+
+        var year = 1
+
+        while (true) {
+            val yearLength = if (isLeapYear(year)) 366 else 365
+
+            if (days < yearLength) break
+
+            days -= yearLength
+            year++
+        }
+
+        val monthLengths = intArrayOf(
+            31, 31, 31, 31, 31, 31,
+            30, 30, 30, 30, 30, 29
+        )
+
+        var month = 1
+
+        for (length in monthLengths) {
+            if (days < length) break
+            days -= length
+            month++
+        }
+
+        val day = days + 1
+
+        return year * 10000 + month * 100 + day
+    }
+
     fun toDateNumber(
         year: Int,
         month: Int,
@@ -68,6 +108,7 @@ object PersianDateUtils {
             12 -> {
                 if (isLeapYear(year)) 30 else 29
             }
+
             else -> throw IllegalArgumentException("Invalid Persian Month :$month ")
         }
     }

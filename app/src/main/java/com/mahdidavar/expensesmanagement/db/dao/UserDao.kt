@@ -21,14 +21,31 @@ interface UserDao {
     suspend fun getUserById(userId: Int): UserEntity
 
     @Query("UPDATE ${MyDataBase.TABLE_USER} SET avatar = :avatar WHERE id = :userId ")
-    suspend fun updateUserAvatar(avatar: String, userId: Int)
+    suspend fun updateUserAvatar(
+        avatar: String,
+        userId: Int
+    ): Int
 
-    @Query("UPDATE ${MyDataBase.TABLE_USER} SET username = :userName , phone = :phone , email = :email , birthday = :birthday , gender = :gender ")
+    @Query(
+        value = """
+    UPDATE ${MyDataBase.TABLE_USER}
+    SET username = :userName,
+        phone = :phone,
+        email = :email,
+        birthday = :birthday,
+        gender = :gender
+    WHERE id = :userId
+"""
+    )
     suspend fun updateById(
         userName: String,
         phone: String,
         email: String,
         birthday: String,
-        gender: Gender
-    )
+        gender: Gender,
+        userId: Int
+    ): Int
+
+    @Query("SELECT * FROM ${MyDataBase.TABLE_USER} WHERE username = :userName LIMIT 1 ")
+    suspend fun getUserByUsername(userName: String) : UserEntity?
 }

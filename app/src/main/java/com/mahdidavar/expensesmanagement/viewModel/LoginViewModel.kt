@@ -6,12 +6,13 @@ import com.mahdidavar.expensesmanagement.db.entity.UserEntity
 import com.mahdidavar.expensesmanagement.repository.LoginRepository
 import com.mahdidavar.expensesmanagement.repository.UserRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharedFlow
-import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 @HiltViewModel
@@ -19,23 +20,93 @@ class LoginViewModel @Inject constructor(
     private val loginRepository: LoginRepository,
     private val userRepository: UserRepository
 ) : ViewModel() {
-    private val _loginStatus = MutableStateFlow<Boolean>(false)
-    val loginStatus: StateFlow<Boolean> = _loginStatus
-    private val _message = MutableSharedFlow<String>(replay = 1)
-    val message: SharedFlow<String> = _message
+    private val _loginState =
+        MutableStateFlow<LoginUiState>(LoginUiState.Idle)
+    val loginState = _loginState.asStateFlow()
 
     fun login(userName: String) {
-        val enterUser = UserEntity(username = userName)
-        viewModelScope.launch(Dispatchers.IO) {
-            val result = userRepository.addUser(enterUser)
-            _loginStatus.value = result
-            _message.emit(
-                if (result) "ذخیره سازی موفق" else "ذخیره سازی ناموفق"
+
+        val normalizedUsername = userName.trim()
+
+        if (normalizedUsername.isBlank()) {
+            _loginState.value = LoginUiState.Error(
+                message = "نام کاربری را وارد کنید"
             )
+            return
+        }
+
+        if (_loginState.value == LoginUiState.Loading) return
+
+        viewModelScope.launch {
+
+            _loginState.value = LoginUiState.Loading
+
+            try {
+                val result = withContext(Dispatchers.IO) {
+
+                    val existingUser = userRepository.getUser().first()
+
+                    when {
+
+                        // هنوز کاربری ثبت نشده است
+                        existingUser == null -> {
+                            if (userRepository.addUser(
+                                    UserEntity(username = normalizedUsername)
+                                )
+                            ) {
+                                LoginUiState.Success
+                            } else {
+                                LoginUiState.Error("ثبت نام ناموفق بود")
+                            }
+                        }
+
+                        // نام کاربری با پروفایل موجود مطابقت دارد
+                        existingUser.username.equals(
+                            normalizedUsername,
+                            ignoreCase = true
+                        ) -> {
+                            LoginUiState.Success
+                        }
+
+                        // نام کاربری متفاوت است
+                        else -> {
+                            LoginUiState.Error(
+                                message = "نام کاربری با پروفایل ثبت‌شده مطابقت ندارد"
+                            )
+                        }
+                    }
+                }
+
+                _loginState.value = result
+
+            }
+            catch (e : CancellationException){
+                throw e
+            }
+            catch (_ : Exception) {
+                _loginState.value = LoginUiState.Error(
+                    message = "هنگام ورود خطایی رخ داد"
+                )
+            }
         }
     }
 
-    fun saveData() {
+    suspend fun saveData() {
         loginRepository.saveLoginStatus()
     }
+
+    fun resetLoginState() {
+        _loginState.value = LoginUiState.Idle
+    }
+}
+
+
+sealed class LoginUiState {
+    object Idle : LoginUiState()
+    object Loading : LoginUiState()
+    object Success : LoginUiState()
+
+    data class Error(
+        val message: String
+    ) : LoginUiState()
 }

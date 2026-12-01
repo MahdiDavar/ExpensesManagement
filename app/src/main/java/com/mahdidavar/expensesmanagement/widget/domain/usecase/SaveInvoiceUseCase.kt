@@ -1,21 +1,22 @@
 package com.mahdidavar.expensesmanagement.widget.domain.usecase
 
-import android.util.Log
 import com.mahdidavar.expensesmanagement.db.entity.InvoicesEntity
-import com.mahdidavar.expensesmanagement.repository.InvoicesRepositoryImpl
+import com.mahdidavar.expensesmanagement.repository.InvoiceRepository
 import javax.inject.Inject
 
 class SaveInvoiceUseCase @Inject constructor(
-    private val repository: InvoicesRepositoryImpl
+    private val repository: InvoiceRepository
 ) {
-    suspend operator fun invoke(invoices: InvoicesEntity) {
-        Log.d("WidgetDebug", "SaveInvoiceUseCase called")
-        repository.addInvoice(
+    suspend operator fun invoke(
+        invoices: InvoicesEntity
+    ): Boolean {
+        return repository.addInvoice(
             price = invoices.price,
             category = invoices.category,
             subCategory = invoices.subCategory,
             desc = invoices.des,
-            dateFa = invoices.time,
+            time = invoices.time,
+            dateFa = invoices.persianDate,
             dateNum = invoices.date
         )
     }

@@ -16,7 +16,9 @@ sealed interface Routes {
     data object ShowInvoicesPage: Routes
 
     @Serializable
-    data object AddInvoicesPage: Routes
+    data class AddInvoicesPage (
+        val invoiceId : Int? = null
+    ): Routes
 
     @Serializable
     data object SplashPage: Routes
@@ -26,4 +28,7 @@ sealed interface Routes {
 
     @Serializable
     data object EditProfilePage: Routes
+
+    @Serializable
+    data object BudgetSection : Routes
 }

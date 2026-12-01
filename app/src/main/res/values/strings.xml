@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">ExpensesManagement</string>
     <string name="setting_nav_title">Setting</string>
+    <string name="budget_nav_title">Budget</string>
     <string name="chart_nav_title">Chart</string>
     <string name="invoices_nav_title">Invoices</string>
     <string name="home_nav_title">Home</string>

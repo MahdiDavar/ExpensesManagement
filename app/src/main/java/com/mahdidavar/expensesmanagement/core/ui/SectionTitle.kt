@@ -17,6 +17,7 @@ import androidx.compose.ui.tooling.preview.Preview
 fun SectionTitle(
     title: String,
     modifier: Modifier = Modifier,
+    color: Color =Color.Black ,
     action: (@Composable () -> Unit)? = null
 ) {
     Row(
@@ -26,7 +27,7 @@ fun SectionTitle(
         Text(
             text = title,
             modifier = Modifier.weight(1f),
-            color = Color.Black,
+            color = color,
             fontWeight = FontWeight.Bold,
             style = MaterialTheme.typography.titleLarge ,
             textAlign = TextAlign.Center

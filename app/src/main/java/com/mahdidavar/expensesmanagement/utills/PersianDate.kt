@@ -4,7 +4,7 @@ package com.mahdidavar.expensesmanagement.utills
 import java.util.*
 import javax.inject.Inject
 
-class PersianDate @Inject constructor(){
+class PersianDate @Inject constructor() {
 
     var strWeekDay = ""
     var strMonth = ""
@@ -16,6 +16,10 @@ class PersianDate @Inject constructor(){
     var second = 0
 
     init {
+        setDateCalendar()
+    }
+
+    fun refresh(){
         setDateCalendar()
     }
 
@@ -78,6 +82,7 @@ class PersianDate @Inject constructor(){
                             month = this.day / 31
                             this.day = 31
                         }
+
                         else -> {
                             month = this.day / 31 + 1
                             this.day %= 31
@@ -91,6 +96,7 @@ class PersianDate @Inject constructor(){
                             month = this.day / 30 + 6
                             this.day = 30
                         }
+
                         else -> {
                             month = this.day / 30 + 7
                             this.day %= 30
@@ -110,6 +116,7 @@ class PersianDate @Inject constructor(){
                         month = this.day / 30 + 9
                         this.day = 30
                     }
+
                     else -> {
                         month = this.day / 30 + 10
                         this.day %= 30
@@ -132,6 +139,7 @@ class PersianDate @Inject constructor(){
                             month = this.day / 31
                             this.day = 31
                         }
+
                         else -> {
                             month = this.day / 31 + 1
                             this.day %= 31
@@ -145,6 +153,7 @@ class PersianDate @Inject constructor(){
                             month = this.day / 30 + 6
                             this.day = 30
                         }
+
                         else -> {
                             month = this.day / 30 + 7
                             this.day %= 30
@@ -159,6 +168,7 @@ class PersianDate @Inject constructor(){
                         month = this.day / 30 + 9
                         this.day = 30
                     }
+
                     else -> {
                         month = this.day / 30 + 10
                         this.day %= 30
@@ -195,6 +205,30 @@ class PersianDate @Inject constructor(){
             7 -> strWeekDay = "شنبه"
         }
 
+    }
+
+    fun getDateDaysAgo(days: Int): Int {
+        var y = year
+        var m = month
+        var d = day
+
+        repeat(days) {
+            d--
+            if (d < 1) {
+                m--
+                if (m < 1) {
+                    m = 12
+                    y--
+                }
+                d = when (m) {
+                    1, 2, 3, 4, 5, 6 -> 31
+                    7, 8, 9, 10, 11 -> 30
+                    17 -> 29
+                    else -> 29
+                }
+            }
+        }
+        return y * 10000 + m * 100 + d
     }
 
 }

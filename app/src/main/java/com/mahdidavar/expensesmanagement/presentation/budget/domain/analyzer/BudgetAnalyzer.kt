@@ -24,28 +24,32 @@ class BudgetAnalyzer @Inject constructor() {
 
         val remain = budget.amount - spent
 
-        val progress =
+        val progressRatio =
             if (budget.amount <= 0L)
                 0f
             else
                 spent.toFloat() / budget.amount.toFloat()
 
+
+// درصد واقعی مصرف برای نمودار
+        val progressPercent = progressRatio * 100f
+
         val color = when {
-            progress >= DANGER_LIMIT -> Color.Red
-            progress >= WARNING_LIMIT -> Color.Yellow
-            else -> Color.Green
+            progressRatio >= DANGER_LIMIT -> Color(0xFFEF5350)
+            progressRatio >= WARNING_LIMIT ->  Color(0xFFFFB020)
+            else -> Color(0xFF22C878)
         }
         val progressUi =
             BudgetProgressUiModel(
                 totalBudget = budget.amount,
                 spentAmount = spent,
                 remainingAmount = remain,
-                progress = progress,
+                progress = progressPercent ,
                 progressColor = color
             )
         val warningUi =
             when {
-                progress >= DANGER_LIMIT -> {
+                progressRatio >= DANGER_LIMIT -> {
                     BudgetWarningUiModel(
                         title = "بودجه تمام شده",
                         message = "شما از بودجه این ماه عبور کرده اید",
@@ -53,7 +57,7 @@ class BudgetAnalyzer @Inject constructor() {
                     )
                 }
 
-                progress >= WARNING_LIMIT -> {
+                progressRatio >= WARNING_LIMIT -> {
                     BudgetWarningUiModel(
                         title = "نزدیک به سقف بودجه",
                         message = "بیش از 80% بودجه مصرف شده است",
@@ -76,20 +80,3 @@ class BudgetAnalyzer @Inject constructor() {
         )
     }
 }
-
-
-/*
-val status = when {
-            progress >= DANGER_LIMIT -> BudgetWarningType.DANGER
-            progress >= WARNING_LIMIT -> BudgetWarningType.WARNING
-            else -> BudgetWarningType.NORMAL
-        }
-*/
-
-/* return BudgetAnalysis(
-     totalBudget = budget.amount ,
-     spentAmount = spent ,
-     remainingAmount = remain ,
-     progress = progress ,
-     status = status
- )*/

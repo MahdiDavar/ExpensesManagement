@@ -8,7 +8,7 @@ import javax.inject.Inject
 @HiltViewModel
 class TimeViewModel @Inject constructor(
     private val date: PersianDate
-) : ViewModel(){
+) : ViewModel() {
     fun getDay() = "${date.year}/${date.month}/${date.day}"
 
     fun getHour() = "${date.hour} : ${date.min}"
@@ -16,4 +16,6 @@ class TimeViewModel @Inject constructor(
     fun getDayName() = date.strWeekDay
 
     fun getMonthName() = date.strMonth
+
+    fun getDateInfo() = "${date.year} ${getDayName()} ${date.day} ${getMonthName()}"
 }

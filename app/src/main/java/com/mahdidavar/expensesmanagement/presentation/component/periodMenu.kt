@@ -16,6 +16,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import com.mahdidavar.expensesmanagement.core.design.AppSpacing
 import com.mahdidavar.expensesmanagement.db.utills.ChartPeriod
 import com.mahdidavar.expensesmanagement.db.utills.toPersianName
@@ -23,7 +24,8 @@ import com.mahdidavar.expensesmanagement.db.utills.toPersianName
 @Composable
 fun PeriodMenu(
     selected: ChartPeriod,
-    onSelected: (ChartPeriod) -> Unit
+    onSelected: (ChartPeriod) -> Unit ,
+    textColor: Color
 ) {
     var expanded by rememberSaveable { mutableStateOf(false) }
 
@@ -32,11 +34,16 @@ fun PeriodMenu(
             onClick = {
             expanded = true
         }) {
-            Text(text = selected.toPersianName())
+            Text(
+                text = selected.toPersianName() ,
+                color = textColor
+                )
             Spacer(Modifier.width(AppSpacing.XS))
             Icon(
                 imageVector = Icons.Default.ArrowDropDown ,
-                contentDescription = null)
+                contentDescription = null ,
+                tint = textColor
+            )
         }
         DropdownMenu(
             expanded = expanded ,

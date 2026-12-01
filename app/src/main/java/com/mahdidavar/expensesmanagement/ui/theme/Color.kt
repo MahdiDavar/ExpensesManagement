@@ -2,6 +2,28 @@ package com.mahdidavar.expensesmanagement.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
+val DarkHomeBackground = Color(0xFF0D1728)
+val LightHomeBackground = Color(0xFFF8F7FC)
+val DarkHomeHeaderGradient = Color(0xFF0D1728)
+val LightHomeHeaderGradient = Color(0xFF102D45)
+val DarkHomeSurface = Color(0xFF172B4D)
+val LightHomeSurface = Color(0xFFFFFFFF)
+val DarkHomeText = Color(0xFFD5E2F5)
+val LightHomeText = Color(0xFF202044)
+val DarkHomeTeal = Color(0xFF75E0B0)
+val LightHomeTeal = Color(0xFF6738D8)
+val DarkBudgetDonut =  Color(0xFF34445C)
+val LightBidgetDonut = Color(0xFFEAE3FA)
+val BudgetDonutColor = Color(0xFF19C49A)
+val DarkHomeChartGrid = Color(0xFF34445C)
+val LightHomeChartGrid = Color(0xFFEAE6F2)
+val DarkHomeChartPath =  Color(0xFF19C49A)
+val LightHomeChartPath =  Color(0xFF19C6A3)
+val DarkHomeSubText = Color(0xFF888888)
+val LightHomeSubText = Color(0xFF88839D)
+
+
+
 val Purple80 = Color(0xFFD0BCFF)
 val PurpleGrey80 = Color(0xFFCCC2DC)
 val Pink80 = Color(0xFFEFB8C8)
@@ -16,6 +38,7 @@ val ColorPrimaryDark = Color(0xFFd32f2f)
 val ColorAccent = Color(0xFF6D0535)
 val Cherry = Color(0xFF8b074f)
 val Green = Color(0xFF2e9699)
+val Green2 = Color(0xFF19C49A)
 val Red = Color(0xFFd72525)
 val Yellow = Color(0xFFf7db69)
 val Dark = Color(0xFF51555c)

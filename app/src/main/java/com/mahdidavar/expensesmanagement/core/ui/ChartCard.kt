@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.mahdidavar.expensesmanagement.core.design.AppSpacing
+import com.mahdidavar.expensesmanagement.ui.theme.LocalAppColors
 
 
 @Composable
@@ -15,9 +16,15 @@ fun ChartCard(
     action: (@Composable () -> Unit)? = null,
     content: @Composable () -> Unit
 ) {
-    AppCard(modifier = modifier) {
+    val colors = LocalAppColors.current
+
+    AppCard(
+        modifier = modifier,
+        background = colors.surface
+    ) {
         SectionTitle(
             title = title,
+            color = colors.textPrimary,
             action = action
         )
         Spacer(Modifier.height(AppSpacing.MD))
@@ -29,7 +36,7 @@ fun ChartCard(
 @Composable
 private fun ChartCardPreview() {
     ChartCard(
-        "گزارشات"
+        title = "گزارشات"
     ) {
     }
 }

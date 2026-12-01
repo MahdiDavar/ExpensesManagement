@@ -10,6 +10,7 @@ import com.mahdidavar.expensesmanagement.R
 
 val negare = FontFamily(Font(R.font.negare))
 val yekan = FontFamily(Font(R.font.yekan))
+val roosta = FontFamily(Font(R.font.roosta))
 // Set of Material typography styles to start with
 val Typography = Typography(
     bodyLarge = TextStyle(

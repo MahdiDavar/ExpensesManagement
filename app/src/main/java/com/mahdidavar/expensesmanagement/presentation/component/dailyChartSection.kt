@@ -3,6 +3,7 @@ package com.mahdidavar.expensesmanagement.presentation.component
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import com.mahdidavar.expensesmanagement.core.ui.ChartCard
 import com.mahdidavar.expensesmanagement.db.utills.ChartPeriod
 import com.mahdidavar.expensesmanagement.presentation.model.DailyReport
@@ -12,7 +13,8 @@ fun DailyChartSection(
     dailyExpenses: List<DailyReport>,
     period: ChartPeriod,
     onPeriodChange: (ChartPeriod) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    textColor: Color
 ) {
     ChartCard(
         title = "گزارش روزانه",
@@ -20,13 +22,17 @@ fun DailyChartSection(
         action = {
             PeriodMenu(
                 selected = period,
-                onSelected = onPeriodChange
+                onSelected = onPeriodChange ,
+                textColor = textColor
             )
         }
 
     ) {
         if (dailyExpenses.isEmpty()) {
-            Text("هنوز هیج هزینه ای ثبت نشده ")
+            Text(
+                text = "هنوز هیج هزینه ای ثبت نشده ",
+                color = textColor
+            )
         } else {
             DailyChartView(
                 dailyExpenses = dailyExpenses

@@ -59,7 +59,8 @@ fun ChoseCategory(
                 CategoryRow(
                     item = categoryItems[index],
                     onDismiss = onDismiss  ,
-                    onCategorySelected = onCategorySelected )
+                    onCategorySelected = onCategorySelected
+                )
             }
         }
     }
@@ -102,7 +103,7 @@ fun CategoryRow(
             )
             Spacer(Modifier.width(20.dp))
             Icon(
-                painter = painterResource(item.icon),
+                imageVector = item.icon,
                 contentDescription = null,
                 modifier = Modifier.size(40.dp)
             )

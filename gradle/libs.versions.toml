@@ -21,6 +21,7 @@ constraintlayoutcompose = "1.1.1"
 charty = "3.0.0-rc01"
 appcompat_version = "1.7.1"
 glanceAppwidgetVersion = "1.1.1"
+coil_version = "2.7.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -57,6 +58,9 @@ constraintlayout-compose = { group = "androidx.constraintlayout", name = "constr
 
 charty = { module = "com.himanshoe:charty", version.ref = "charty" }
 appCompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat_version" }
+coil-compose = {group="io.coil-kt" , name = "coil-compose" , version.ref = "coil_version"}
+
+
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
