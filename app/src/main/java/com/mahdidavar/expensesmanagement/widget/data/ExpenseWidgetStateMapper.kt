@@ -1,7 +1,7 @@
 package com.mahdidavar.expensesmanagement.widget.data
 
 import androidx.datastore.preferences.core.Preferences
-import com.mahdidavar.expensesmanagement.db.entity.InvoicesEntity
+import com.mahdidavar.expensesmanagement.data.database.entity.InvoicesEntity
 import com.mahdidavar.expensesmanagement.presentation.budget.model.BudgetAnalysisResult
 import com.mahdidavar.expensesmanagement.presentation.budget.model.BudgetWarningType
 import com.mahdidavar.expensesmanagement.widget.domain.ExpenseWidgetState

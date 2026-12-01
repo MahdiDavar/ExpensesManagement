@@ -1,6 +1,6 @@
 package com.mahdidavar.expensesmanagement.utills
 
-import com.mahdidavar.expensesmanagement.db.utills.ChartPeriod
+import com.mahdidavar.expensesmanagement.core.utils.ChartPeriod
 import javax.inject.Inject
 
 data class ChartDateRange(

@@ -1,4 +1,4 @@
-package com.mahdidavar.expensesmanagement.db.utills
+package com.mahdidavar.expensesmanagement.core.utils
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bolt

@@ -1,7 +1,7 @@
 package com.mahdidavar.expensesmanagement.repository
 
-import com.mahdidavar.expensesmanagement.db.entity.Gender
-import com.mahdidavar.expensesmanagement.db.entity.UserEntity
+import com.mahdidavar.expensesmanagement.data.database.entity.Gender
+import com.mahdidavar.expensesmanagement.data.database.entity.UserEntity
 import kotlinx.coroutines.flow.Flow
 
 interface UserRepository {

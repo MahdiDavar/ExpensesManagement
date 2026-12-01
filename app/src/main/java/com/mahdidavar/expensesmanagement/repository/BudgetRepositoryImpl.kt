@@ -1,7 +1,7 @@
 package com.mahdidavar.expensesmanagement.repository
 
-import com.mahdidavar.expensesmanagement.db.dao.BudgetsDao
-import com.mahdidavar.expensesmanagement.db.entity.BudgetEntity
+import com.mahdidavar.expensesmanagement.data.database.dao.BudgetsDao
+import com.mahdidavar.expensesmanagement.data.database.entity.BudgetEntity
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 import javax.inject.Singleton

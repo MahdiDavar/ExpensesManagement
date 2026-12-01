@@ -1,6 +1,6 @@
 package com.mahdidavar.expensesmanagement.presentation.budget.model
 
-import com.mahdidavar.expensesmanagement.db.entity.BudgetEntity
+import com.mahdidavar.expensesmanagement.data.database.entity.BudgetEntity
 
 data class BudgetUiState(
     val budget: BudgetEntity? = null,

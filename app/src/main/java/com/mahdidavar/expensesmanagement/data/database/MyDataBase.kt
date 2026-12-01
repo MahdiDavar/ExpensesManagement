@@ -1,13 +1,13 @@
-package com.mahdidavar.expensesmanagement.db
+package com.mahdidavar.expensesmanagement.data.database
 
 import androidx.room.Database
 import androidx.room.RoomDatabase
-import com.mahdidavar.expensesmanagement.db.dao.BudgetsDao
-import com.mahdidavar.expensesmanagement.db.dao.InvoiceDao
-import com.mahdidavar.expensesmanagement.db.dao.UserDao
-import com.mahdidavar.expensesmanagement.db.entity.BudgetEntity
-import com.mahdidavar.expensesmanagement.db.entity.InvoicesEntity
-import com.mahdidavar.expensesmanagement.db.entity.UserEntity
+import com.mahdidavar.expensesmanagement.data.database.dao.BudgetsDao
+import com.mahdidavar.expensesmanagement.data.database.dao.InvoiceDao
+import com.mahdidavar.expensesmanagement.data.database.dao.UserDao
+import com.mahdidavar.expensesmanagement.data.database.entity.BudgetEntity
+import com.mahdidavar.expensesmanagement.data.database.entity.InvoicesEntity
+import com.mahdidavar.expensesmanagement.data.database.entity.UserEntity
 
 @Database(
     entities = [InvoicesEntity::class, UserEntity::class, BudgetEntity::class],

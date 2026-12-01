@@ -86,7 +86,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.mahdidavar.expensesmanagement.core.design.AppElevation
 import com.mahdidavar.expensesmanagement.core.design.AppShapes
 import com.mahdidavar.expensesmanagement.core.design.AppSpacing
-import com.mahdidavar.expensesmanagement.db.entity.BudgetEntity
+import com.mahdidavar.expensesmanagement.data.database.entity.BudgetEntity
 import com.mahdidavar.expensesmanagement.presentation.budget.component.BudgetBottomSheetContent
 import com.mahdidavar.expensesmanagement.presentation.budget.model.BudgetProgressUiModel
 import com.mahdidavar.expensesmanagement.presentation.budget.model.BudgetWarningType

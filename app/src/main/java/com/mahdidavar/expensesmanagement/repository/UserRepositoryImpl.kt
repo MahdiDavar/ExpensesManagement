@@ -1,8 +1,8 @@
 package com.mahdidavar.expensesmanagement.repository
 
-import com.mahdidavar.expensesmanagement.db.dao.UserDao
-import com.mahdidavar.expensesmanagement.db.entity.Gender
-import com.mahdidavar.expensesmanagement.db.entity.UserEntity
+import com.mahdidavar.expensesmanagement.data.database.dao.UserDao
+import com.mahdidavar.expensesmanagement.data.database.entity.Gender
+import com.mahdidavar.expensesmanagement.data.database.entity.UserEntity
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 import javax.inject.Singleton

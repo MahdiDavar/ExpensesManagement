@@ -1,8 +1,8 @@
 package com.mahdidavar.expensesmanagement.presentation.budget.domain.analyzer
 
 import androidx.compose.ui.graphics.Color
-import com.mahdidavar.expensesmanagement.db.entity.BudgetEntity
-import com.mahdidavar.expensesmanagement.db.entity.InvoicesEntity
+import com.mahdidavar.expensesmanagement.data.database.entity.BudgetEntity
+import com.mahdidavar.expensesmanagement.data.database.entity.InvoicesEntity
 import com.mahdidavar.expensesmanagement.presentation.budget.model.BudgetAnalysisResult
 import com.mahdidavar.expensesmanagement.presentation.budget.model.BudgetProgressUiModel
 import com.mahdidavar.expensesmanagement.presentation.budget.model.BudgetWarningType

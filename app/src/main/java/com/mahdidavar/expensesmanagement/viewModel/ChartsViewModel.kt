@@ -2,7 +2,7 @@ package com.mahdidavar.expensesmanagement.viewModel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.mahdidavar.expensesmanagement.db.utills.ChartPeriod
+import com.mahdidavar.expensesmanagement.core.utils.ChartPeriod
 import com.mahdidavar.expensesmanagement.presentation.domain.usecase.GetStatisticsUseCase
 import com.mahdidavar.expensesmanagement.presentation.model.DashboardUiModel
 import com.mahdidavar.expensesmanagement.presentation.statistics.StatisticsUiState

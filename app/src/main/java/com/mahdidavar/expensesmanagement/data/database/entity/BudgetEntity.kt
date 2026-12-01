@@ -1,7 +1,7 @@
-package com.mahdidavar.expensesmanagement.db.entity
+package com.mahdidavar.expensesmanagement.data.database.entity
 
 import androidx.room.Entity
-import com.mahdidavar.expensesmanagement.db.MyDataBase
+import com.mahdidavar.expensesmanagement.data.database.MyDataBase
 
 @Entity(
     tableName = MyDataBase.TABLE_BUDGETS,

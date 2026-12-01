@@ -1,7 +1,7 @@
 package com.mahdidavar.expensesmanagement.repository
 
-import com.mahdidavar.expensesmanagement.db.DataStoreKey
-import com.mahdidavar.expensesmanagement.db.DataStoreManager
+import com.mahdidavar.expensesmanagement.data.datastore.DataStoreKey
+import com.mahdidavar.expensesmanagement.data.datastore.DataStoreManager
 import javax.inject.Inject
 
 class SplashRepository @Inject constructor(

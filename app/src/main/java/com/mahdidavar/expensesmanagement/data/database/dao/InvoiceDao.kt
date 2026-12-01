@@ -1,12 +1,12 @@
-package com.mahdidavar.expensesmanagement.db.dao
+package com.mahdidavar.expensesmanagement.data.database.dao
 
 import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
-import com.mahdidavar.expensesmanagement.db.MyDataBase
-import com.mahdidavar.expensesmanagement.db.entity.InvoicesEntity
+import com.mahdidavar.expensesmanagement.data.database.MyDataBase
+import com.mahdidavar.expensesmanagement.data.database.entity.InvoicesEntity
 import com.mahdidavar.expensesmanagement.presentation.model.CategoryExpensesDB
 import com.mahdidavar.expensesmanagement.presentation.model.DailyReport
 import com.mahdidavar.expensesmanagement.presentation.model.MonthlyExpenses

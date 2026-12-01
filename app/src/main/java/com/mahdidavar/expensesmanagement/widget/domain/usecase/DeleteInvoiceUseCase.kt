@@ -1,6 +1,6 @@
 package com.mahdidavar.expensesmanagement.widget.domain.usecase
 
-import com.mahdidavar.expensesmanagement.db.entity.InvoicesEntity
+import com.mahdidavar.expensesmanagement.data.database.entity.InvoicesEntity
 import com.mahdidavar.expensesmanagement.repository.InvoiceRepository
 import javax.inject.Inject
 

@@ -18,8 +18,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import com.mahdidavar.expensesmanagement.core.design.AppSpacing
-import com.mahdidavar.expensesmanagement.db.utills.ChartPeriod
-import com.mahdidavar.expensesmanagement.db.utills.toPersianName
+import com.mahdidavar.expensesmanagement.core.utils.ChartPeriod
+import com.mahdidavar.expensesmanagement.core.utils.toPersianName
 
 @Composable
 fun PeriodMenu(

@@ -1,6 +1,6 @@
 package com.mahdidavar.expensesmanagement.ui.screens.showExpenses
 
-import com.mahdidavar.expensesmanagement.db.entity.InvoicesEntity
+import com.mahdidavar.expensesmanagement.data.database.entity.InvoicesEntity
 
 data class InvoiceListItemUiModel(
     val id: Int,

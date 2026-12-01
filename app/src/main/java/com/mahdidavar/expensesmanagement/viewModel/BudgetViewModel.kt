@@ -3,7 +3,7 @@ package com.mahdidavar.expensesmanagement.viewModel
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.mahdidavar.expensesmanagement.db.entity.BudgetEntity
+import com.mahdidavar.expensesmanagement.data.database.entity.BudgetEntity
 import com.mahdidavar.expensesmanagement.presentation.budget.domain.analyzer.BudgetAnalyzer
 import com.mahdidavar.expensesmanagement.presentation.budget.domain.usecase.DeleteBudgetUseCase
 import com.mahdidavar.expensesmanagement.presentation.budget.domain.usecase.GetBudgetUseCase

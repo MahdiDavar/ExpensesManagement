@@ -79,8 +79,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.mahdidavar.expensesmanagement.core.design.CategoryIcon
-import com.mahdidavar.expensesmanagement.db.utills.Category
-import com.mahdidavar.expensesmanagement.db.utills.CategoryList
+import com.mahdidavar.expensesmanagement.core.utils.Category
+import com.mahdidavar.expensesmanagement.core.utils.CategoryList
 import com.mahdidavar.expensesmanagement.ui.screens.dialogs.MyConfirmDialog
 import com.mahdidavar.expensesmanagement.ui.theme.LocalAppColors
 import com.mahdidavar.expensesmanagement.ui.theme.negare

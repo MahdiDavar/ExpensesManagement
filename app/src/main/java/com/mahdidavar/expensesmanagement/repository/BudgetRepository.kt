@@ -1,6 +1,6 @@
     package com.mahdidavar.expensesmanagement.repository
 
-    import com.mahdidavar.expensesmanagement.db.entity.BudgetEntity
+    import com.mahdidavar.expensesmanagement.data.database.entity.BudgetEntity
     import kotlinx.coroutines.flow.Flow
 
     interface BudgetRepository {

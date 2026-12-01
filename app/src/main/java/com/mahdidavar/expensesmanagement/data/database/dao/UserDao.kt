@@ -1,11 +1,11 @@
-package com.mahdidavar.expensesmanagement.db.dao
+package com.mahdidavar.expensesmanagement.data.database.dao
 
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
-import com.mahdidavar.expensesmanagement.db.MyDataBase
-import com.mahdidavar.expensesmanagement.db.entity.Gender
-import com.mahdidavar.expensesmanagement.db.entity.UserEntity
+import com.mahdidavar.expensesmanagement.data.database.MyDataBase
+import com.mahdidavar.expensesmanagement.data.database.entity.Gender
+import com.mahdidavar.expensesmanagement.data.database.entity.UserEntity
 import kotlinx.coroutines.flow.Flow
 
 @Dao

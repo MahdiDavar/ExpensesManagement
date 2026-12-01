@@ -90,8 +90,8 @@ import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
 import com.mahdidavar.expensesmanagement.R
 import com.mahdidavar.expensesmanagement.core.design.AppSpacing
-import com.mahdidavar.expensesmanagement.db.entity.Gender
-import com.mahdidavar.expensesmanagement.db.utills.CategoryList
+import com.mahdidavar.expensesmanagement.data.database.entity.Gender
+import com.mahdidavar.expensesmanagement.core.utils.CategoryList
 import com.mahdidavar.expensesmanagement.exportData.component.ExportOptionsBottomSheet
 import com.mahdidavar.expensesmanagement.exportData.model.ExportFilter
 import com.mahdidavar.expensesmanagement.exportData.model.ExportFormat

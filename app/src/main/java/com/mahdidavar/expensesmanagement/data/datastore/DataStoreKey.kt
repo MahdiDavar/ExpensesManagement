@@ -1,4 +1,4 @@
-package com.mahdidavar.expensesmanagement.db
+package com.mahdidavar.expensesmanagement.data.datastore
 
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -12,5 +12,3 @@ object DataStoreKey {
     const val PERSIAN = "fa"
     const val ENGLISH = "en"
 }
-
-

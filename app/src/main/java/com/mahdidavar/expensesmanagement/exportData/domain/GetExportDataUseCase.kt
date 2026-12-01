@@ -1,7 +1,7 @@
 package com.mahdidavar.expensesmanagement.exportData.domain
 
-import com.mahdidavar.expensesmanagement.db.entity.BudgetEntity
-import com.mahdidavar.expensesmanagement.db.entity.InvoicesEntity
+import com.mahdidavar.expensesmanagement.data.database.entity.BudgetEntity
+import com.mahdidavar.expensesmanagement.data.database.entity.InvoicesEntity
 import com.mahdidavar.expensesmanagement.exportData.model.ExportFilter
 import com.mahdidavar.expensesmanagement.presentation.budget.domain.usecase.GetAllBudgetUseCase
 import com.mahdidavar.expensesmanagement.repository.InvoiceRepository

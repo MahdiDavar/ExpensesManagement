@@ -30,14 +30,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.mahdidavar.expensesmanagement.db.utills.Category
-import com.mahdidavar.expensesmanagement.db.utills.CategoryList.categoryItems
+import com.mahdidavar.expensesmanagement.core.utils.Category
+import com.mahdidavar.expensesmanagement.core.utils.CategoryList.categoryItems
 import com.mahdidavar.expensesmanagement.ui.theme.ColorPrimaryDark
 import com.mahdidavar.expensesmanagement.ui.theme.negare
 

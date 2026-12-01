@@ -1,4 +1,4 @@
-package com.mahdidavar.expensesmanagement.db
+package com.mahdidavar.expensesmanagement.data.datastore
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences

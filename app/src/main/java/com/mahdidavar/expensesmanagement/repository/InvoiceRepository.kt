@@ -1,6 +1,6 @@
 package com.mahdidavar.expensesmanagement.repository
 
-import com.mahdidavar.expensesmanagement.db.entity.InvoicesEntity
+import com.mahdidavar.expensesmanagement.data.database.entity.InvoicesEntity
 import com.mahdidavar.expensesmanagement.presentation.model.CategoryExpenses
 import com.mahdidavar.expensesmanagement.presentation.model.DailyReport
 import com.mahdidavar.expensesmanagement.presentation.model.MonthlyExpenses

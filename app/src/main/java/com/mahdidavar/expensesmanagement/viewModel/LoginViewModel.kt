@@ -2,7 +2,7 @@ package com.mahdidavar.expensesmanagement.viewModel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.mahdidavar.expensesmanagement.db.entity.UserEntity
+import com.mahdidavar.expensesmanagement.data.database.entity.UserEntity
 import com.mahdidavar.expensesmanagement.repository.LoginRepository
 import com.mahdidavar.expensesmanagement.repository.UserRepository
 import dagger.hilt.android.lifecycle.HiltViewModel

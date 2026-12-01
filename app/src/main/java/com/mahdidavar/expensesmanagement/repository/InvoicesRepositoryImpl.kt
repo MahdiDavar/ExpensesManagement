@@ -1,8 +1,8 @@
 package com.mahdidavar.expensesmanagement.repository
 
 import android.util.Log
-import com.mahdidavar.expensesmanagement.db.dao.InvoiceDao
-import com.mahdidavar.expensesmanagement.db.entity.InvoicesEntity
+import com.mahdidavar.expensesmanagement.data.database.dao.InvoiceDao
+import com.mahdidavar.expensesmanagement.data.database.entity.InvoicesEntity
 import com.mahdidavar.expensesmanagement.presentation.model.CategoryExpenses
 import com.mahdidavar.expensesmanagement.presentation.model.DailyReport
 import com.mahdidavar.expensesmanagement.presentation.model.ExpensesCategory
