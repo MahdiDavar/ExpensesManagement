@@ -66,9 +66,9 @@ import com.mahdidavar.expensesmanagement.R
 import com.mahdidavar.expensesmanagement.data.database.entity.Gender
 import com.mahdidavar.expensesmanagement.data.database.entity.UserEntity
 import com.mahdidavar.expensesmanagement.ui.screens.dialogs.MyConfirmDialog
-import com.mahdidavar.expensesmanagement.ui.theme.LocalAppColors
-import com.mahdidavar.expensesmanagement.ui.theme.negare
-import com.mahdidavar.expensesmanagement.ui.theme.yekan
+import com.mahdidavar.expensesmanagement.core.design.theme.LocalAppColors
+import com.mahdidavar.expensesmanagement.core.design.theme.negare
+import com.mahdidavar.expensesmanagement.core.design.theme.yekan
 import com.mahdidavar.expensesmanagement.viewModel.SettingViewModel
 import com.mahdidavar.expensesmanagement.viewModel.UserViewModel
 import info.alirezaahmadi.persian_date_picker.controller.OnDatePickerEvents

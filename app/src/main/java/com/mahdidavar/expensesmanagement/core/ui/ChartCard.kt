@@ -5,8 +5,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.mahdidavar.expensesmanagement.core.design.AppSpacing
-import com.mahdidavar.expensesmanagement.ui.theme.LocalAppColors
+import com.mahdidavar.expensesmanagement.core.design.tokens.AppSpacing
+import com.mahdidavar.expensesmanagement.core.design.theme.LocalAppColors
 
 
 @Composable

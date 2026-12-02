@@ -44,10 +44,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.mahdidavar.expensesmanagement.R
 import com.mahdidavar.expensesmanagement.navigation.Routes
-import com.mahdidavar.expensesmanagement.ui.theme.LocalAppColors
-import com.mahdidavar.expensesmanagement.ui.theme.negare
-import com.mahdidavar.expensesmanagement.ui.theme.roosta
-import com.mahdidavar.expensesmanagement.ui.theme.yekan
+import com.mahdidavar.expensesmanagement.core.design.theme.LocalAppColors
+import com.mahdidavar.expensesmanagement.core.design.theme.negare
+import com.mahdidavar.expensesmanagement.core.design.theme.roosta
+import com.mahdidavar.expensesmanagement.core.design.theme.yekan
 import com.mahdidavar.expensesmanagement.viewModel.SplashViewModel
 import com.mahdidavar.expensesmanagement.viewModel.UserViewModel
 import kotlinx.coroutines.CancellationException

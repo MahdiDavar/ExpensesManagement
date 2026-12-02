@@ -15,9 +15,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
-import com.mahdidavar.expensesmanagement.core.design.AppElevation
-import com.mahdidavar.expensesmanagement.core.design.AppShapes
-import com.mahdidavar.expensesmanagement.core.design.AppSpacing
+import com.mahdidavar.expensesmanagement.core.design.tokens.AppElevation
+import com.mahdidavar.expensesmanagement.core.design.tokens.AppShapes
+import com.mahdidavar.expensesmanagement.core.design.tokens.AppSpacing
 
 @Composable
 fun AppCard (

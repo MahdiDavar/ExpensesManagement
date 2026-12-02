@@ -44,11 +44,11 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
-import com.mahdidavar.expensesmanagement.core.design.AppShapes
+import com.mahdidavar.expensesmanagement.core.design.tokens.AppShapes
 import com.mahdidavar.expensesmanagement.navigation.Routes
 import com.mahdidavar.expensesmanagement.ui.components.AppLogo
-import com.mahdidavar.expensesmanagement.ui.theme.LocalAppColors
-import com.mahdidavar.expensesmanagement.ui.theme.yekan
+import com.mahdidavar.expensesmanagement.core.design.theme.LocalAppColors
+import com.mahdidavar.expensesmanagement.core.design.theme.yekan
 import com.mahdidavar.expensesmanagement.viewModel.LoginUiState
 import com.mahdidavar.expensesmanagement.viewModel.LoginViewModel
 

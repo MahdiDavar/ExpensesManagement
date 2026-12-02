@@ -5,7 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import com.mahdidavar.expensesmanagement.core.ui.ChartCard
-import com.mahdidavar.expensesmanagement.core.utils.ChartPeriod
+import com.mahdidavar.expensesmanagement.feature.statistics.presentation.model.ChartPeriod
 import com.mahdidavar.expensesmanagement.presentation.model.DailyReport
 
 @Composable

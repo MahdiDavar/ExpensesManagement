@@ -3,7 +3,7 @@ package com.mahdidavar.expensesmanagement.viewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mahdidavar.expensesmanagement.data.database.entity.InvoicesEntity
-import com.mahdidavar.expensesmanagement.core.utils.CategoryList
+import com.mahdidavar.expensesmanagement.domain.model.CategoryList
 import com.mahdidavar.expensesmanagement.repository.InvoiceRepository
 import com.mahdidavar.expensesmanagement.ui.screens.showExpenses.InvoiceDayGroupUiModel
 import com.mahdidavar.expensesmanagement.ui.screens.showExpenses.InvoiceListItemUiModel

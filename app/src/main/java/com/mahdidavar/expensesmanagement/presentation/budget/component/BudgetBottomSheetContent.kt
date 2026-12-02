@@ -51,9 +51,9 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastJoinToString
-import com.mahdidavar.expensesmanagement.core.design.AppShapes
-import com.mahdidavar.expensesmanagement.core.design.AppSpacing
-import com.mahdidavar.expensesmanagement.ui.theme.LocalAppColors
+import com.mahdidavar.expensesmanagement.core.design.tokens.AppShapes
+import com.mahdidavar.expensesmanagement.core.design.tokens.AppSpacing
+import com.mahdidavar.expensesmanagement.core.design.theme.LocalAppColors
 import com.mahdidavar.expensesmanagement.utills.NumberFormatter
 
 @Composable

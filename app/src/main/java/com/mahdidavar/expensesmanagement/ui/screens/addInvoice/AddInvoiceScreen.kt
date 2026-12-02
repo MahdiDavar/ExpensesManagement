@@ -78,12 +78,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import com.mahdidavar.expensesmanagement.core.design.CategoryIcon
-import com.mahdidavar.expensesmanagement.core.utils.Category
-import com.mahdidavar.expensesmanagement.core.utils.CategoryList
+import com.mahdidavar.expensesmanagement.core.design.components.CategoryIcon
+import com.mahdidavar.expensesmanagement.domain.model.Category
+import com.mahdidavar.expensesmanagement.domain.model.CategoryList
 import com.mahdidavar.expensesmanagement.ui.screens.dialogs.MyConfirmDialog
-import com.mahdidavar.expensesmanagement.ui.theme.LocalAppColors
-import com.mahdidavar.expensesmanagement.ui.theme.negare
+import com.mahdidavar.expensesmanagement.core.design.theme.LocalAppColors
+import com.mahdidavar.expensesmanagement.core.design.theme.negare
 import com.mahdidavar.expensesmanagement.utills.byLocate
 import com.mahdidavar.expensesmanagement.viewModel.AddInvoicesViewModel
 import info.alirezaahmadi.persian_date_picker.controller.OnDatePickerEvents

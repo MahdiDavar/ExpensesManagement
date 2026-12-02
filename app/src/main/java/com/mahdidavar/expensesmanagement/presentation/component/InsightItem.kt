@@ -15,9 +15,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.sp
-import com.mahdidavar.expensesmanagement.core.design.AppSpacing
+import com.mahdidavar.expensesmanagement.core.design.tokens.AppSpacing
 import com.mahdidavar.expensesmanagement.presentation.model.StatisticsInsight
-import com.mahdidavar.expensesmanagement.ui.theme.LocalAppColors
+import com.mahdidavar.expensesmanagement.core.design.theme.LocalAppColors
 
 @Composable
 fun InsightItem(

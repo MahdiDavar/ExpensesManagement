@@ -1,4 +1,4 @@
-package com.mahdidavar.expensesmanagement.core.design
+package com.mahdidavar.expensesmanagement.core.design.animations
 
 object AppAnimations  {
     const val SHORT = 300

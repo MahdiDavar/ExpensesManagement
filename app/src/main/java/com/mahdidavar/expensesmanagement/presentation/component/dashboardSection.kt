@@ -10,14 +10,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.mahdidavar.expensesmanagement.core.design.AppIcons
-import com.mahdidavar.expensesmanagement.core.design.AppSpacing
+import com.mahdidavar.expensesmanagement.core.design.icons.AppIcons
+import com.mahdidavar.expensesmanagement.core.design.tokens.AppSpacing
 import com.mahdidavar.expensesmanagement.core.ui.SectionTitle
 import com.mahdidavar.expensesmanagement.core.ui.StatCard
 import com.mahdidavar.expensesmanagement.presentation.model.DashboardUiModel
 import com.mahdidavar.expensesmanagement.presentation.model.StatCardModel
-import com.mahdidavar.expensesmanagement.ui.theme.LocalAppColors
-import com.mahdidavar.expensesmanagement.ui.theme.Stork
+import com.mahdidavar.expensesmanagement.core.design.theme.LocalAppColors
 
 @Composable
 fun DashboardSection(
@@ -47,7 +46,7 @@ fun DashboardSection(
                         title = "مجموع هزینه ها",
                         value = model.totalExpenses,
                         icon = AppIcons.Wallet,
-                        iconColor = Stork
+                        iconColor = Color(0xFF00ccff)
                     )
                 )
             }

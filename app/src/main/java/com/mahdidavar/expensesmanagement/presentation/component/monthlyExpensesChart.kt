@@ -25,9 +25,9 @@ import com.himanshoe.charty.bar.BarChart
 import com.himanshoe.charty.bar.data.BarData
 import com.himanshoe.charty.color.ChartyColor
 import com.himanshoe.charty.common.config.ChartScaffoldConfig
-import com.mahdidavar.expensesmanagement.core.design.AppSpacing
+import com.mahdidavar.expensesmanagement.core.design.tokens.AppSpacing
 import com.mahdidavar.expensesmanagement.presentation.model.MonthlyExpenses
-import com.mahdidavar.expensesmanagement.ui.theme.LocalAppColors
+import com.mahdidavar.expensesmanagement.core.design.theme.LocalAppColors
 import com.mahdidavar.expensesmanagement.utills.NumberFormatter.formatPrice
 import com.mahdidavar.expensesmanagement.utills.byLocate
 

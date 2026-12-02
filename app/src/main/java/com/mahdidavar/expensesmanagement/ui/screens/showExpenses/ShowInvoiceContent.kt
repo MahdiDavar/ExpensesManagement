@@ -32,12 +32,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ReceiptLong
 import androidx.compose.material.icons.automirrored.filled.Sort
-import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.FilterAltOff
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
@@ -77,8 +73,11 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mahdidavar.expensesmanagement.R
-import com.mahdidavar.expensesmanagement.core.design.CategoryIcon
-import com.mahdidavar.expensesmanagement.ui.theme.LocalAppColors
+import com.mahdidavar.expensesmanagement.core.design.components.CategoryIcon
+import com.mahdidavar.expensesmanagement.core.design.icons.AppIcons
+import com.mahdidavar.expensesmanagement.core.design.theme.LocalAppColors
+import com.mahdidavar.expensesmanagement.core.design.tokens.AppShapes
+import com.mahdidavar.expensesmanagement.utills.byLocate
 import info.alirezaahmadi.persian_date_picker.controller.OnDatePickerEvents
 import info.alirezaahmadi.persian_date_picker.view.PersianDatePickerDialog
 import kotlinx.coroutines.launch
@@ -349,7 +348,6 @@ private fun InvoiceListHeader(
             Text(
                 text = "بررسی و مدیریت مخارج",
                 color = colors.textSecondary,
-                //InvoiceListColors.TextSecondary,
                 fontSize = 13.sp
             )
         }
@@ -367,7 +365,7 @@ fun MonthlyInvoiceSummary(
     val colors = LocalAppColors.current
 
     Surface(
-        shape = RoundedCornerShape(22.dp),
+        shape = AppShapes.Large,
         color = Color.Transparent
     ) {
         Column(
@@ -379,8 +377,6 @@ fun MonthlyInvoiceSummary(
                             colors.primaryDark,
                             colors.primaryDark,
                             colors.primary
-                            // colors.surfaceVariant,
-                            //   colors.surface
                         )
                     )
                 )
@@ -395,17 +391,15 @@ fun MonthlyInvoiceSummary(
                 horizontalArrangement = Arrangement.End
             ) {
                 Text(
-                    text = customDateRange ?: "  هزینه‌های $monthTitle",
+                    text = customDateRange ?: "  هزینه‌های $monthTitle".byLocate(),
                     fontSize = 14.sp,
                     color = Color.White
-                    //colors.textSecondary
                 )
                 Spacer(Modifier.width(10.dp))
                 Icon(
-                    imageVector = Icons.Default.CalendarMonth,
+                    imageVector = AppIcons.Calender,
                     contentDescription = null,
                     tint = Color.White,
-                    //colors.primary,
                     modifier = Modifier.clickable {
                         onCustomDateRangeClick()
                     }
@@ -414,7 +408,6 @@ fun MonthlyInvoiceSummary(
             Text(
                 text = formatInvoiceAmount(monthlyTotal),
                 color = Color.White,
-                //colors.textPrimary,
                 fontSize = 27.sp,
                 fontWeight = FontWeight.Bold,
                 style = TextStyle(textDirection = TextDirection.Rtl),
@@ -427,7 +420,7 @@ fun MonthlyInvoiceSummary(
                 horizontalArrangement = Arrangement.Center
             ) {
                 Text(
-                    text = " فاکتور ثبت‌شده $invoiceCount ",
+                    text = " فاکتور ثبت‌شده $invoiceCount ".byLocate(),
                     color = Color.White,
                     style = TextStyle(textDirection = TextDirection.Rtl),
                     fontSize = 13.sp
@@ -450,7 +443,7 @@ private fun InvoiceSearchField(
         onValueChange = onQueryChange,
         modifier = modifier,
         singleLine = true,
-        shape = RoundedCornerShape(16.dp),
+        shape = AppShapes.Medium,
         placeholder = {
             Text(
                 text = "جست‌وجوی هزینه...",
@@ -461,7 +454,7 @@ private fun InvoiceSearchField(
         },
         trailingIcon = {
             Icon(
-                imageVector = Icons.Default.Search,
+                imageVector = AppIcons.Search,
                 contentDescription = "جست وجو"
             )
         },
@@ -732,13 +725,13 @@ private fun InvoiceRow(
         ) {
             InvoiceSwipeAction(
                 title = "ویرایش",
-                icon = Icons.Default.Edit,
+                icon = AppIcons.Edit,
                 backgroundColor = colors.editAction,
                 onClick = onEditInvoice
             )
             InvoiceSwipeAction(
                 title = "حذف",
-                icon = Icons.Default.Delete,
+                icon = AppIcons.Delete,
                 backgroundColor = colors.deleteAction,
                 onClick = onDeleteInvoice
             )
@@ -847,7 +840,7 @@ private fun InvoiceEmptyState(
             .padding(vertical = 36.dp)
             .background(
                 color = colors.surface,
-                shape = RoundedCornerShape(22.dp)
+                shape = AppShapes.Large
             )
             .padding(
                 horizontal = 20.dp,
@@ -867,7 +860,7 @@ private fun InvoiceEmptyState(
         ) {
             Icon(
                 imageVector = if (hasAnyInvoices) {
-                    Icons.Default.Search
+                    AppIcons.Search
                 } else {
                     Icons.AutoMirrored.Filled.ReceiptLong
                 },

@@ -12,12 +12,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.mahdidavar.expensesmanagement.core.design.AppSpacing
+import com.mahdidavar.expensesmanagement.core.design.tokens.AppSpacing
 import com.mahdidavar.expensesmanagement.core.ui.ErrorState
 import com.mahdidavar.expensesmanagement.core.ui.LoadingState
-import com.mahdidavar.expensesmanagement.core.utils.ChartPeriod
+import com.mahdidavar.expensesmanagement.feature.statistics.presentation.model.ChartPeriod
 import com.mahdidavar.expensesmanagement.presentation.statistics.StatisticsUiState
-import com.mahdidavar.expensesmanagement.ui.theme.LocalAppColors
+import com.mahdidavar.expensesmanagement.core.design.theme.LocalAppColors
 import com.mahdidavar.expensesmanagement.viewModel.ChartsViewModel
 
 @Composable

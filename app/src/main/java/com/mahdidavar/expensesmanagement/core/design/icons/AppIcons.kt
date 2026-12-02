@@ -1,10 +1,12 @@
-package com.mahdidavar.expensesmanagement.core.design
+package com.mahdidavar.expensesmanagement.core.design.icons
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.List
 import androidx.compose.material.icons.rounded.AccountBalanceWallet
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.AttachMoney
 import androidx.compose.material.icons.rounded.BarChart
+import androidx.compose.material.icons.rounded.Business
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
@@ -19,6 +21,8 @@ object AppIcons {
     val Wallet = Icons.Rounded.AccountBalanceWallet
     val Setting = Icons.Rounded.Settings
     val Expense = Icons.Rounded.Payment
+    val Lists = Icons.AutoMirrored.Rounded.List
+    val Budget = Icons.Rounded.Business
     val Income = Icons.Rounded.AttachMoney
     val Add = Icons.Rounded.Add
     val Delete = Icons.Rounded.Delete

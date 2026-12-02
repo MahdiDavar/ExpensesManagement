@@ -36,9 +36,9 @@ import com.himanshoe.charty.pie.config.LabelConfig
 import com.himanshoe.charty.pie.config.PieChartConfig
 import com.himanshoe.charty.pie.config.PieChartStyle
 import com.himanshoe.charty.pie.data.PieData
-import com.mahdidavar.expensesmanagement.core.design.AppSpacing
+import com.mahdidavar.expensesmanagement.core.design.tokens.AppSpacing
 import com.mahdidavar.expensesmanagement.presentation.model.CategoryExpenses
-import com.mahdidavar.expensesmanagement.ui.theme.LocalAppColors
+import com.mahdidavar.expensesmanagement.core.design.theme.LocalAppColors
 import com.mahdidavar.expensesmanagement.utills.NumberFormatter.formatPrice
 import com.mahdidavar.expensesmanagement.utills.byLocate
 import kotlin.math.roundToInt

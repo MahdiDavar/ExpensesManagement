@@ -41,10 +41,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.mahdidavar.expensesmanagement.core.design.CategoryIcon
+import com.mahdidavar.expensesmanagement.core.design.components.CategoryIcon
 import com.mahdidavar.expensesmanagement.data.database.entity.InvoicesEntity
-import com.mahdidavar.expensesmanagement.ui.theme.LocalAppColors
-import com.mahdidavar.expensesmanagement.ui.theme.yekan
+import com.mahdidavar.expensesmanagement.core.design.theme.LocalAppColors
+import com.mahdidavar.expensesmanagement.core.design.theme.yekan
 import com.mahdidavar.expensesmanagement.utills.byLocateAndSeparator
 
 @Composable

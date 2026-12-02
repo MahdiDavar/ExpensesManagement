@@ -1,6 +1,6 @@
 package com.mahdidavar.expensesmanagement.presentation.domain.usecase
 
-import com.mahdidavar.expensesmanagement.core.utils.ChartPeriod
+import com.mahdidavar.expensesmanagement.feature.statistics.presentation.model.ChartPeriod
 import com.mahdidavar.expensesmanagement.presentation.domain.analysis.StatisticsAnalyzer
 import com.mahdidavar.expensesmanagement.presentation.statistics.StatisticsUiState
 import com.mahdidavar.expensesmanagement.repository.InvoiceRepository

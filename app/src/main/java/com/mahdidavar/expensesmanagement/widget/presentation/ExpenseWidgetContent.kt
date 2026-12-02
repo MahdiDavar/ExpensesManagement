@@ -2,6 +2,7 @@ package com.mahdidavar.expensesmanagement.widget.presentation
 
 import android.annotation.SuppressLint
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceModifier
 import androidx.glance.action.actionParametersOf
@@ -23,24 +24,28 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextAlign
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
-import com.mahdidavar.expensesmanagement.core.design.AppSpacing
+import com.mahdidavar.expensesmanagement.core.design.tokens.AppSpacing
+import com.mahdidavar.expensesmanagement.core.design.theme.LocalAppColors
 import com.mahdidavar.expensesmanagement.presentation.budget.model.BudgetWarningType
-import com.mahdidavar.expensesmanagement.ui.theme.Gray
-import com.mahdidavar.expensesmanagement.ui.theme.Green
-import com.mahdidavar.expensesmanagement.ui.theme.NewWhite
-import com.mahdidavar.expensesmanagement.ui.theme.Red
-import com.mahdidavar.expensesmanagement.ui.theme.Yellow
 import com.mahdidavar.expensesmanagement.utills.NumberFormatter.formatPrice
 import com.mahdidavar.expensesmanagement.widget.action.OpenAppFromWidgetAction
 import com.mahdidavar.expensesmanagement.widget.action.OpenWidgetAction
 import com.mahdidavar.expensesmanagement.widget.action.WidgetInvoiceIdKey
 import com.mahdidavar.expensesmanagement.widget.domain.ExpenseWidgetState
 
+val Green = Color(0xFF2e9699)
+val Red = Color(0xFFd72525)
+val Yellow = Color(0xFFf7db69)
+val Gray = Color(0xFF737171)
+val NewWhite = Color(0xFFf2f4f5)
+
 @SuppressLint("RestrictedApi")
 @Composable
 fun ExpenseWidgetContent(
     state: ExpenseWidgetState
 ) {
+    val colors = LocalAppColors.current
+
     val progressColor = when (state.warningType) {
         BudgetWarningType.NORMAL -> Green
         BudgetWarningType.DANGER -> Red

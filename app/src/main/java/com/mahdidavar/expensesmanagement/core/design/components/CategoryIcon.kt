@@ -1,4 +1,4 @@
-package com.mahdidavar.expensesmanagement.core.design
+package com.mahdidavar.expensesmanagement.core.design.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -14,7 +14,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.mahdidavar.expensesmanagement.core.utils.CategoryList
+import com.mahdidavar.expensesmanagement.domain.model.CategoryList
 
 @Composable
 fun CategoryIcon(

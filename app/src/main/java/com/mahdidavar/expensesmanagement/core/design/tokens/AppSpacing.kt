@@ -1,4 +1,4 @@
-package com.mahdidavar.expensesmanagement.core.design
+package com.mahdidavar.expensesmanagement.core.design.tokens
 
 import androidx.compose.ui.unit.dp
 

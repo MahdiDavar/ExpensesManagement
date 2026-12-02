@@ -1,4 +1,4 @@
-package com.mahdidavar.expensesmanagement.core.utils
+package com.mahdidavar.expensesmanagement.feature.statistics.presentation.model
 
 enum class ChartPeriod {
     LAST_7_DAYS ,
