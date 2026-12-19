@@ -3,9 +3,9 @@ package com.mahdidavar.expensesmanagement.viewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mahdidavar.expensesmanagement.feature.statistics.presentation.model.ChartPeriod
-import com.mahdidavar.expensesmanagement.presentation.domain.usecase.GetStatisticsUseCase
-import com.mahdidavar.expensesmanagement.presentation.model.DashboardUiModel
-import com.mahdidavar.expensesmanagement.presentation.statistics.StatisticsUiState
+import com.mahdidavar.expensesmanagement.feature.statistics.domain.usecase.GetStatisticsUseCase
+import com.mahdidavar.expensesmanagement.feature.statistics.presentation.model.DashboardUiModel
+import com.mahdidavar.expensesmanagement.feature.statistics.presentation.model.StatisticsUiState
 import com.mahdidavar.expensesmanagement.utills.NumberFormatter
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi

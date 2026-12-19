@@ -13,9 +13,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.mahdidavar.expensesmanagement.data.database.entity.Gender
-import com.mahdidavar.expensesmanagement.data.database.entity.UserEntity
-import com.mahdidavar.expensesmanagement.repository.UserRepository
+import com.mahdidavar.expensesmanagement.data.local.database.entity.Gender
+import com.mahdidavar.expensesmanagement.data.local.database.entity.UserEntity
+import com.mahdidavar.expensesmanagement.domain.repository.UserRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException

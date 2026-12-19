@@ -62,10 +62,10 @@ import com.mahdidavar.expensesmanagement.R
 import com.mahdidavar.expensesmanagement.core.design.tokens.AppElevation
 import com.mahdidavar.expensesmanagement.core.design.tokens.AppShapes
 import com.mahdidavar.expensesmanagement.core.design.tokens.AppSpacing
-import com.mahdidavar.expensesmanagement.navigation.BottomNavigation
 import com.mahdidavar.expensesmanagement.navigation.Routes
-import com.mahdidavar.expensesmanagement.presentation.budget.model.BudgetProgressUiModel
+import com.mahdidavar.expensesmanagement.feature.budget.presentation.model.BudgetProgressUiModel
 import com.mahdidavar.expensesmanagement.core.design.theme.LocalAppColors
+import com.mahdidavar.expensesmanagement.navigation.BottomNavigation
 import com.mahdidavar.expensesmanagement.utills.NumberFormatter
 import com.mahdidavar.expensesmanagement.utills.byLocate
 import com.mahdidavar.expensesmanagement.viewModel.BudgetViewModel

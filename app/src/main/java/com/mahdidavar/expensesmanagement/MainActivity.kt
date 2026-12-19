@@ -8,7 +8,7 @@ import androidx.activity.viewModels
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.mahdidavar.expensesmanagement.base.LocaleHelper
+import com.mahdidavar.expensesmanagement.core.common.LocaleHelper
 import com.mahdidavar.expensesmanagement.navigation.SetUpNavigation
 import com.mahdidavar.expensesmanagement.core.design.theme.ExpensesManagementTheme
 import com.mahdidavar.expensesmanagement.viewModel.SettingViewModel

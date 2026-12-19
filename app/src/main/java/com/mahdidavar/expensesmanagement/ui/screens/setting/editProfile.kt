@@ -63,8 +63,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
 import com.mahdidavar.expensesmanagement.R
-import com.mahdidavar.expensesmanagement.data.database.entity.Gender
-import com.mahdidavar.expensesmanagement.data.database.entity.UserEntity
+import com.mahdidavar.expensesmanagement.data.local.database.entity.Gender
+import com.mahdidavar.expensesmanagement.data.local.database.entity.UserEntity
 import com.mahdidavar.expensesmanagement.ui.screens.dialogs.MyConfirmDialog
 import com.mahdidavar.expensesmanagement.core.design.theme.LocalAppColors
 import com.mahdidavar.expensesmanagement.core.design.theme.negare

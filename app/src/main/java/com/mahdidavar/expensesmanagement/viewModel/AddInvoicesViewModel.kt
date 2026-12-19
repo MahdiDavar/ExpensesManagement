@@ -6,9 +6,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.mahdidavar.expensesmanagement.data.database.entity.InvoicesEntity
-import com.mahdidavar.expensesmanagement.repository.InvoiceRepository
-import com.mahdidavar.expensesmanagement.widget.domain.usecase.SaveInvoiceUseCase
+import com.mahdidavar.expensesmanagement.data.local.database.entity.InvoicesEntity
+import com.mahdidavar.expensesmanagement.domain.repository.InvoiceRepository
+import com.mahdidavar.expensesmanagement.feature.invoice.domain.usecase.SaveInvoiceUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.channels.Channel

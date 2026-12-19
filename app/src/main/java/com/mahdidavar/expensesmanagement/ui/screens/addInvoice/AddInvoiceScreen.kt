@@ -919,7 +919,7 @@ private class AddInvoiceScreenVisualTransformation : VisualTransformation {
                     0 ,
                     originalText.length
                 )
-                val separators = (1..safeOffset).count() { index ->
+                val separators = (1..safeOffset).count { index ->
                     (originalText.length - index) % 3 == 0 &&
                             index < originalText.length
                 }

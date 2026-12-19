@@ -1,8 +1,8 @@
 package com.mahdidavar.expensesmanagement.widget
 
 import android.util.Log
-import com.mahdidavar.expensesmanagement.repository.BudgetRepository
-import com.mahdidavar.expensesmanagement.repository.InvoiceRepository
+import com.mahdidavar.expensesmanagement.domain.repository.BudgetRepository
+import com.mahdidavar.expensesmanagement.domain.repository.InvoiceRepository
 import com.mahdidavar.expensesmanagement.utills.PersianDate
 import com.mahdidavar.expensesmanagement.widget.data.ExpenseWidgetUpdater
 import kotlinx.coroutines.flow.collectLatest

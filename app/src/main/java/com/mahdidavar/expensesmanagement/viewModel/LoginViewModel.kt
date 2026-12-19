@@ -2,9 +2,9 @@ package com.mahdidavar.expensesmanagement.viewModel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.mahdidavar.expensesmanagement.data.database.entity.UserEntity
-import com.mahdidavar.expensesmanagement.repository.LoginRepository
-import com.mahdidavar.expensesmanagement.repository.UserRepository
+import com.mahdidavar.expensesmanagement.data.local.database.entity.UserEntity
+import com.mahdidavar.expensesmanagement.domain.repository.LoginRepository
+import com.mahdidavar.expensesmanagement.domain.repository.UserRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -17,7 +17,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class LoginViewModel @Inject constructor(
-    private val loginRepository: LoginRepository,
+    private val loginRepository: LoginRepository ,
     private val userRepository: UserRepository
 ) : ViewModel() {
     private val _loginState =

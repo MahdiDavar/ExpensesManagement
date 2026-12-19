@@ -57,6 +57,7 @@ dependencies {
     implementation(libs.room.ktx)
     implementation(libs.androidx.glance)
     implementation(libs.androidx.glance.appwidget)
+    implementation(libs.androidx.work.runtime)
 
 
     ksp(libs.hilt.compiler)

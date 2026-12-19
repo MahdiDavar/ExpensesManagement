@@ -1,7 +1,7 @@
 package com.mahdidavar.expensesmanagement.widget.domain.usecase
 
-import com.mahdidavar.expensesmanagement.data.database.entity.InvoicesEntity
-import com.mahdidavar.expensesmanagement.repository.InvoiceRepository
+import com.mahdidavar.expensesmanagement.data.local.database.entity.InvoicesEntity
+import com.mahdidavar.expensesmanagement.domain.repository.InvoiceRepository
 import javax.inject.Inject
 
 class DeleteInvoiceUseCase @Inject constructor(

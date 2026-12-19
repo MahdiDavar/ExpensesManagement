@@ -2,10 +2,10 @@ package com.mahdidavar.expensesmanagement.di.module
 
 import android.content.Context
 import androidx.room.Room
-import com.mahdidavar.expensesmanagement.data.database.MyDataBase
-import com.mahdidavar.expensesmanagement.data.database.dao.BudgetsDao
-import com.mahdidavar.expensesmanagement.data.database.dao.InvoiceDao
-import com.mahdidavar.expensesmanagement.data.database.dao.UserDao
+import com.mahdidavar.expensesmanagement.data.local.database.MyDataBase
+import com.mahdidavar.expensesmanagement.data.local.database.dao.BudgetsDao
+import com.mahdidavar.expensesmanagement.data.local.database.dao.InvoiceDao
+import com.mahdidavar.expensesmanagement.data.local.database.dao.UserDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

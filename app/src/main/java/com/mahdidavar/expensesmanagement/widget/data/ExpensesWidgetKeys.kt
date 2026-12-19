@@ -6,6 +6,9 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 
 object ExpensesWidgetKeys {
+    val USERNAME = stringPreferencesKey("username")
+    val CURRENT_DATE = stringPreferencesKey("current_date")
+    val CURRENT_WEEK_DAY = stringPreferencesKey("current_week_day")
     val TOTAL_BUDGET = longPreferencesKey("total_budget")
     val SPENT_AMOUNT = longPreferencesKey("spent_amount")
     val REMAINING_AMOUNT = longPreferencesKey("remaining_amount")

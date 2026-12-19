@@ -3,8 +3,8 @@ package com.mahdidavar.expensesmanagement.viewModel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.mahdidavar.expensesmanagement.data.datastore.DataStoreKey
-import com.mahdidavar.expensesmanagement.repository.SettingRepository
+import com.mahdidavar.expensesmanagement.data.local.datastore.DataStoreKey
+import com.mahdidavar.expensesmanagement.domain.repository.SettingRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn

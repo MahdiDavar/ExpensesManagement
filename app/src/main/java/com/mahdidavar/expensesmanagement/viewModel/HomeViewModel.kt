@@ -2,8 +2,8 @@ package com.mahdidavar.expensesmanagement.viewModel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.mahdidavar.expensesmanagement.presentation.model.DailyReport
-import com.mahdidavar.expensesmanagement.repository.InvoiceRepository
+import com.mahdidavar.expensesmanagement.domain.model.DailyReport
+import com.mahdidavar.expensesmanagement.domain.repository.InvoiceRepository
 import com.mahdidavar.expensesmanagement.ui.screens.home.DailyExpensesUiModel
 import com.mahdidavar.expensesmanagement.utills.PersianDate
 import com.mahdidavar.expensesmanagement.utills.PersianDateUtils.subtrackDays

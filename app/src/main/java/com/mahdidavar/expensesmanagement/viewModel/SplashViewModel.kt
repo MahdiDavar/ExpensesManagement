@@ -1,13 +1,13 @@
 package com.mahdidavar.expensesmanagement.viewModel
 
 import androidx.lifecycle.ViewModel
-import com.mahdidavar.expensesmanagement.repository.SplashRepository
+import com.mahdidavar.expensesmanagement.data.repository.SplashRepositoryImpl
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
 @HiltViewModel
 class SplashViewModel @Inject constructor(
-    private val repository: SplashRepository
+    private val repository: SplashRepositoryImpl
 ) : ViewModel() {
 
     suspend fun userIsLoggedIn(): Boolean {

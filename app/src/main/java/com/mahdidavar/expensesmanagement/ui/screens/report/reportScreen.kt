@@ -11,7 +11,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import com.mahdidavar.expensesmanagement.navigation.BottomNavigation
-import com.mahdidavar.expensesmanagement.presentation.component.StatisticScreen
+import com.mahdidavar.expensesmanagement.feature.statistics.screen.StatisticScreen
 
 @Composable
 fun ReportScreen(

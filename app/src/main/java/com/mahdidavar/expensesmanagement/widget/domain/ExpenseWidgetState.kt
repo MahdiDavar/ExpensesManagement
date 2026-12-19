@@ -1,8 +1,11 @@
 package com.mahdidavar.expensesmanagement.widget.domain
 
-import com.mahdidavar.expensesmanagement.presentation.budget.model.BudgetWarningType
+import com.mahdidavar.expensesmanagement.feature.budget.model.BudgetWarningType
 
 data class ExpenseWidgetState(
+    val username : String = "" ,
+    val currentDate : String = "" ,
+    val weekDay : String = "" ,
     val totalBudget: Long = 0,
     val spentAmount: Long = 0,
     val remainingAmount: Long = 0,

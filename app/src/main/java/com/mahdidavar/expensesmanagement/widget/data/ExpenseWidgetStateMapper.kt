@@ -1,18 +1,25 @@
 package com.mahdidavar.expensesmanagement.widget.data
 
 import androidx.datastore.preferences.core.Preferences
-import com.mahdidavar.expensesmanagement.data.database.entity.InvoicesEntity
-import com.mahdidavar.expensesmanagement.presentation.budget.model.BudgetAnalysisResult
-import com.mahdidavar.expensesmanagement.presentation.budget.model.BudgetWarningType
+import com.mahdidavar.expensesmanagement.data.local.database.entity.InvoicesEntity
+import com.mahdidavar.expensesmanagement.data.local.database.entity.UserEntity
+import com.mahdidavar.expensesmanagement.feature.budget.presentation.model.BudgetAnalysisResult
+import com.mahdidavar.expensesmanagement.feature.budget.model.BudgetWarningType
+import com.mahdidavar.expensesmanagement.utills.PersianDate
 import com.mahdidavar.expensesmanagement.widget.domain.ExpenseWidgetState
 import javax.inject.Inject
 
 class ExpenseWidgetStateMapper @Inject constructor() {
     fun map(
         analysis: BudgetAnalysisResult,
-        lastInvoice: InvoicesEntity?
+        lastInvoice: InvoicesEntity? ,
+        user : UserEntity? ,
+        persianDate: PersianDate
     ): ExpenseWidgetState {
         return ExpenseWidgetState(
+            username = user?.username ?: "",
+            currentDate = "${persianDate.year}/${persianDate.month}/${persianDate.day}" ,
+            weekDay = persianDate.strWeekDay ,
             totalBudget = analysis.progress.totalBudget,
             spentAmount = analysis.progress.spentAmount,
             remainingAmount = analysis.progress.remainingAmount,
@@ -28,6 +35,9 @@ class ExpenseWidgetStateMapper @Inject constructor() {
         preferences: Preferences
     ): ExpenseWidgetState {
         return ExpenseWidgetState(
+            currentDate = preferences[ExpensesWidgetKeys.CURRENT_DATE] ?: "",
+            weekDay = preferences[ExpensesWidgetKeys.CURRENT_WEEK_DAY] ?: "",
+            username = preferences[ExpensesWidgetKeys.USERNAME] ?: "",
             totalBudget = preferences[ExpensesWidgetKeys.TOTAL_BUDGET] ?: 0L,
             spentAmount = preferences[ExpensesWidgetKeys.SPENT_AMOUNT] ?: 0L,
             remainingAmount = preferences[ExpensesWidgetKeys.REMAINING_AMOUNT] ?: 0L,
