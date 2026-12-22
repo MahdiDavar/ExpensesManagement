@@ -10,15 +10,15 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
-import com.mahdidavar.expensesmanagement.ui.screens.LoginScreen
-import com.mahdidavar.expensesmanagement.ui.screens.SplashScreen
-import com.mahdidavar.expensesmanagement.ui.screens.addInvoice.AddInvoiceScreen
-import com.mahdidavar.expensesmanagement.ui.screens.budgetScreen.BudgetSection
-import com.mahdidavar.expensesmanagement.ui.screens.home.HomeScreenContent
-import com.mahdidavar.expensesmanagement.ui.screens.report.ReportScreen
-import com.mahdidavar.expensesmanagement.ui.screens.setting.EditProfile
-import com.mahdidavar.expensesmanagement.ui.screens.setting.MySettingScreen
-import com.mahdidavar.expensesmanagement.ui.screens.showExpenses.ShowInvoiceScreen
+import com.mahdidavar.expensesmanagement.feature.auth.screen.LoginScreen
+import com.mahdidavar.expensesmanagement.feature.auth.screen.SplashScreen
+import com.mahdidavar.expensesmanagement.feature.invoice.presentation.screen.AddInvoiceScreen
+import com.mahdidavar.expensesmanagement.feature.budget.screen.BudgetSection
+import com.mahdidavar.expensesmanagement.feature.home.presentation.screen.HomeScreenContent
+import com.mahdidavar.expensesmanagement.feature.statistics.screen.ChartScreen
+import com.mahdidavar.expensesmanagement.feature.profile.screen.EditProfile
+import com.mahdidavar.expensesmanagement.feature.setting.screen.MySettingScreen
+import com.mahdidavar.expensesmanagement.feature.invoice.presentation.screen.ShowInvoiceScreen
 
 
 @Composable
@@ -73,7 +73,7 @@ fun SetUpNavigation(
             MySettingScreen(navControlling)
         }
         composable<Routes.ChartPage> {
-            ReportScreen(navControlling)
+            ChartScreen(navControlling)
         }
         composable<Routes.AddInvoicesPage>(
             enterTransition = {

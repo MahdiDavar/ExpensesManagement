@@ -4,7 +4,7 @@ import com.mahdidavar.expensesmanagement.domain.model.CategoryExpenses
 import com.mahdidavar.expensesmanagement.domain.model.DailyReport
 import com.mahdidavar.expensesmanagement.domain.model.MonthlyExpenses
 import com.mahdidavar.expensesmanagement.feature.statistics.presentation.model.StatisticsInsight
-import com.mahdidavar.expensesmanagement.utills.NumberFormatter
+import com.mahdidavar.expensesmanagement.core.common.format.NumberFormatter
 
 class AverageExpensesRule : AnalysisRule {
     override fun generate(

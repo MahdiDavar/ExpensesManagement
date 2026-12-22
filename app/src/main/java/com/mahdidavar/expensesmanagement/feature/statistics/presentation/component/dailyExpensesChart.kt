@@ -37,11 +37,10 @@ import com.himanshoe.charty.common.config.ChartScaffoldConfig
 import com.himanshoe.charty.line.LineChart
 import com.himanshoe.charty.line.config.LineChartConfig
 import com.himanshoe.charty.line.data.LineData
+import com.mahdidavar.expensesmanagement.core.common.format.NumberFormatter
+import com.mahdidavar.expensesmanagement.core.design.theme.LocalAppColors
 import com.mahdidavar.expensesmanagement.core.design.tokens.AppSpacing
 import com.mahdidavar.expensesmanagement.domain.model.DailyReport
-import com.mahdidavar.expensesmanagement.core.design.theme.LocalAppColors
-import com.mahdidavar.expensesmanagement.utills.NumberFormatter
-import com.mahdidavar.expensesmanagement.utills.byLocate
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -53,21 +52,13 @@ fun DailyChartView(
     val colors = LocalAppColors.current
 
     val chartData = remember(dailyExpenses) {
-        dailyExpenses.mapIndexed {index , item ->
+        dailyExpenses.mapIndexed { index, item ->
             LineData(
-                label ="\u200B".repeat(index + 1),
+                label = "\u200B".repeat(index + 1),
                 value = item.total.toFloat() / 1000f
             )
         }
     }
-    /*  val chartData = remember(dailyExpenses) {
-        dailyExpenses.map {
-            LineData(
-                label = it.date,
-                value = it.total.toFloat() / 1000f
-            )
-        }
-    }*/
 
     var selectedDay by remember {
         mutableStateOf<DailyReport?>(null)
@@ -82,9 +73,9 @@ fun DailyChartView(
     }
 
     val density = LocalDensity.current
-     val leftPadding = with(density){60f.toDp()}
-     val rightPadding = with(density){20f.toDp()}
-     val bottomPadding = with(density){50f.toDp()}
+    val leftPadding = with(density) { 60f.toDp() }
+    val rightPadding = with(density) { 20f.toDp() }
+    val bottomPadding = with(density) { 50f.toDp() }
 
     Column(
         modifier = modifier.fillMaxWidth()
@@ -121,30 +112,30 @@ fun DailyChartView(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(
-                        start = leftPadding ,
+                        start = leftPadding,
                         end = rightPadding
                     )
                     .height(90.dp)
                     .offset(y = -bottomPadding)
-            ){
+            ) {
                 dailyExpenses.forEach { day ->
                     Box(
                         modifier = Modifier
                             .weight(1f)
-                            .fillMaxHeight() ,
+                            .fillMaxHeight(),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = day.date.byLocate() ,
+                            text = NumberFormatter.formatPersianDigits(day.date),
                             modifier = Modifier
                                 .requiredWidth(90.dp)
-                                .graphicsLayer{
+                                .graphicsLayer {
                                     rotationZ = 90f
-                    } ,
-                            color = colors.textSecondary ,
-                            fontSize = 8.sp ,
-                            maxLines = 1 ,
-                            softWrap = false ,
+                                },
+                            color = colors.textSecondary,
+                            fontSize = 8.sp,
+                            maxLines = 1,
+                            softWrap = false,
                             textAlign = TextAlign.Center
                         )
                     }
@@ -152,30 +143,6 @@ fun DailyChartView(
             }
         }
     }
-    /*LineChart(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(280.dp),
-        data = { chartData },
-        color = ChartyColor.Solid(color = colors.primaryDark),
-        onPointClick = { point ->
-            selectedDay = dailyExpenses.firstOrNull {
-                it.date == point.label
-            }
-        },
-        lineConfig = LineChartConfig(
-            lineWidth = 5f,
-            pointRadius = 10f
-        ),
-        scaffoldConfig = ChartScaffoldConfig(
-            axisColor = colors.border,
-            gridColor = colors.border,
-            labelTextStyle = TextStyle(
-                color = colors.textSecondary,
-                fontSize = 12.sp
-            )
-        )
-    )*/
 
     selectedDay?.let { day ->
         ModalBottomSheet(
@@ -211,7 +178,7 @@ fun DailyReportCard(
             verticalArrangement = Arrangement.Center
         ) {
             Text(
-                text = day.date.byLocate(),
+                text = NumberFormatter.formatPersianDigits(day.date),
                 fontSize = 18.sp,
                 style = MaterialTheme.typography.headlineSmall,
                 color = textColor
@@ -234,7 +201,7 @@ fun DailyReportCard(
                 color = textColor
             )
             Text(
-                text = day.count.toString().byLocate(),
+                text = NumberFormatter.formatPersianDigits(day.count.toString()),
                 fontSize = 18.sp,
                 color = textColor
             )

@@ -23,7 +23,7 @@ import com.mahdidavar.expensesmanagement.feature.statistics.presentation.compone
 import com.mahdidavar.expensesmanagement.feature.statistics.presentation.component.MonthlyExpensesSection
 import com.mahdidavar.expensesmanagement.feature.statistics.presentation.model.ChartPeriod
 import com.mahdidavar.expensesmanagement.feature.statistics.presentation.model.StatisticsUiState
-import com.mahdidavar.expensesmanagement.viewModel.ChartsViewModel
+import com.mahdidavar.expensesmanagement.feature.statistics.presentation.viewModel.ChartsViewModel
 
 @Composable
 fun StatisticScreen(

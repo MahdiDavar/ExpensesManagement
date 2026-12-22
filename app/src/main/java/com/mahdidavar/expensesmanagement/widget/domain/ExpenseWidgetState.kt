@@ -1,6 +1,6 @@
 package com.mahdidavar.expensesmanagement.widget.domain
 
-import com.mahdidavar.expensesmanagement.feature.budget.model.BudgetWarningType
+import com.mahdidavar.expensesmanagement.feature.budget.domain.model.BudgetWarningType
 
 data class ExpenseWidgetState(
     val username : String = "" ,

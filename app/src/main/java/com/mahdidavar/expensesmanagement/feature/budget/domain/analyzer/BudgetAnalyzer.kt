@@ -5,7 +5,7 @@ import com.mahdidavar.expensesmanagement.data.local.database.entity.BudgetEntity
 import com.mahdidavar.expensesmanagement.data.local.database.entity.InvoicesEntity
 import com.mahdidavar.expensesmanagement.feature.budget.presentation.model.BudgetAnalysisResult
 import com.mahdidavar.expensesmanagement.feature.budget.presentation.model.BudgetProgressUiModel
-import com.mahdidavar.expensesmanagement.feature.budget.model.BudgetWarningType
+import com.mahdidavar.expensesmanagement.feature.budget.domain.model.BudgetWarningType
 import com.mahdidavar.expensesmanagement.feature.budget.presentation.model.BudgetWarningUiModel
 import javax.inject.Inject
 

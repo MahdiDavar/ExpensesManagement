@@ -25,11 +25,11 @@ import com.himanshoe.charty.bar.BarChart
 import com.himanshoe.charty.bar.data.BarData
 import com.himanshoe.charty.color.ChartyColor
 import com.himanshoe.charty.common.config.ChartScaffoldConfig
+import com.mahdidavar.expensesmanagement.core.common.format.NumberFormatter
+import com.mahdidavar.expensesmanagement.core.common.format.NumberFormatter.formatPrice
+import com.mahdidavar.expensesmanagement.core.design.theme.LocalAppColors
 import com.mahdidavar.expensesmanagement.core.design.tokens.AppSpacing
 import com.mahdidavar.expensesmanagement.domain.model.MonthlyExpenses
-import com.mahdidavar.expensesmanagement.core.design.theme.LocalAppColors
-import com.mahdidavar.expensesmanagement.utills.NumberFormatter.formatPrice
-import com.mahdidavar.expensesmanagement.utills.byLocate
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -60,8 +60,9 @@ fun MonthlyExpensesChart(
     ) {
         if (monthData.isEmpty()) {
             Text(
-                text = "اطلاعاتی وجود ندارد" ,
-                color= colors.textPrimary)
+                text = "اطلاعاتی وجود ندارد",
+                color = colors.textPrimary
+            )
             return@Column
         }
 
@@ -72,10 +73,10 @@ fun MonthlyExpensesChart(
             data = { monthData },
             color = ChartyColor.Solid(color = colors.primaryDark),
             scaffoldConfig = ChartScaffoldConfig(
-                axisColor = colors.border ,
+                axisColor = colors.border,
                 gridColor = colors.border,
                 labelTextStyle = TextStyle(
-                    color = colors.textSecondary ,
+                    color = colors.textSecondary,
                     fontSize = 12.sp
                 )
             ),
@@ -91,13 +92,13 @@ fun MonthlyExpensesChart(
     }
     selectedMonth?.let { month ->
         ModalBottomSheet(
-            containerColor = colors.surfaceVariant ,
+            containerColor = colors.surfaceVariant,
             onDismissRequest = {
                 selectedMonth = null
             }
         ) {
             MonthDetailSheet(
-                month = month ,
+                month = month,
                 textColor = colors.textPrimary
             )
         }
@@ -125,8 +126,8 @@ fun getMonthName(month: Int): String {
 
 @Composable
 fun MonthDetailSheet(
-    month: MonthlyExpenses ,
-    textColor : Color
+    month: MonthlyExpenses,
+    textColor: Color
 ) {
     Column(
         modifier = Modifier
@@ -136,7 +137,7 @@ fun MonthDetailSheet(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = "${getMonthName(month.month)} ${month.year}".byLocate() ,
+            text = NumberFormatter.formatPersianDigits("${getMonthName(month.month)} ${month.year}"),
             style = MaterialTheme.typography.headlineSmall,
             color = textColor
         )
@@ -155,8 +156,8 @@ fun MonthDetailSheet(
             color = textColor
         )
         Text(
-            text = month.count.toString().byLocate(),
-            style = MaterialTheme.typography.titleMedium ,
+            text = NumberFormatter.formatPersianDigits(month.count.toString()),
+            style = MaterialTheme.typography.titleMedium,
             color = textColor
         )
     }

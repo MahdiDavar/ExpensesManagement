@@ -54,7 +54,7 @@ import androidx.compose.ui.util.fastJoinToString
 import com.mahdidavar.expensesmanagement.core.design.theme.LocalAppColors
 import com.mahdidavar.expensesmanagement.core.design.tokens.AppShapes
 import com.mahdidavar.expensesmanagement.core.design.tokens.AppSpacing
-import com.mahdidavar.expensesmanagement.utills.NumberFormatter
+import com.mahdidavar.expensesmanagement.core.common.format.NumberFormatter
 
 @Composable
 fun BudgetBottomSheetContent(

@@ -4,7 +4,7 @@ import com.mahdidavar.expensesmanagement.domain.repository.InvoiceRepository
 import com.mahdidavar.expensesmanagement.feature.statistics.domain.analysis.StatisticsAnalyzer
 import com.mahdidavar.expensesmanagement.feature.statistics.presentation.model.ChartPeriod
 import com.mahdidavar.expensesmanagement.feature.statistics.presentation.model.StatisticsUiState
-import com.mahdidavar.expensesmanagement.utills.ChartDateRangeCalculator
+import com.mahdidavar.expensesmanagement.feature.statistics.presentation.calculator.ChartDateRangeCalculator
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import javax.inject.Inject

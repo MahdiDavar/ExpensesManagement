@@ -14,7 +14,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mahdidavar.expensesmanagement.feature.statistics.presentation.model.StatisticAnalysis
-import com.mahdidavar.expensesmanagement.utills.NumberFormatter
+import com.mahdidavar.expensesmanagement.core.common.format.NumberFormatter
 
 @Composable
 fun AnalysisCart(

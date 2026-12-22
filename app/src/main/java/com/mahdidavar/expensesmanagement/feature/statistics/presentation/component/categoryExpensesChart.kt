@@ -36,11 +36,11 @@ import com.himanshoe.charty.pie.config.LabelConfig
 import com.himanshoe.charty.pie.config.PieChartConfig
 import com.himanshoe.charty.pie.config.PieChartStyle
 import com.himanshoe.charty.pie.data.PieData
+import com.mahdidavar.expensesmanagement.core.common.format.NumberFormatter
 import com.mahdidavar.expensesmanagement.core.design.tokens.AppSpacing
 import com.mahdidavar.expensesmanagement.domain.model.CategoryExpenses
 import com.mahdidavar.expensesmanagement.core.design.theme.LocalAppColors
-import com.mahdidavar.expensesmanagement.utills.NumberFormatter.formatPrice
-import com.mahdidavar.expensesmanagement.utills.byLocate
+import com.mahdidavar.expensesmanagement.core.common.format.NumberFormatter.formatPrice
 import kotlin.math.roundToInt
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -195,7 +195,7 @@ fun CategoryItemDetail(
             )
             Spacer(Modifier.width(AppSpacing.SM))
             Text(
-                text = "$percent%".byLocate(),
+                text = NumberFormatter.formatPersianDigits("$percent%"),
                 color = textColorSecondary
             )
         }

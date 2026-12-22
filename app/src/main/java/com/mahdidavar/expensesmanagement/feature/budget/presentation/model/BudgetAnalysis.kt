@@ -1,6 +1,6 @@
 package com.mahdidavar.expensesmanagement.feature.budget.presentation.model
 
-import com.mahdidavar.expensesmanagement.feature.budget.model.BudgetWarningType
+import com.mahdidavar.expensesmanagement.feature.budget.domain.model.BudgetWarningType
 
 data class BudgetAnalysis (
     val totalBudget: Long,

@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    // Basic Text
     <string name="app_name">ExpensesManagement</string>
+    <string name="say_hi">سلام</string>
+    <string name="currency_title">تومان</string>
+    <string name="all_category_title">همه</string>
+    <string name="this_month_category_title">این ماه</string>
+    <string name="this_week_category_title">این هفته</string>
+    <string name="today_category_title">امروز</string>
+    <string name="newest_first_title">جدیدترین</string>
+    <string name="oldest_first_title">قدیمی ترین</string>
+    <string name="highest_amount_title">بیشترین مبلغ</string>
+    <string name="lowest_amount_title">کمترین مبلغ</string>
     <string name="setting_nav_title">تنظیمات</string>
     <string name="budget_nav_title">بودجه</string>
     <string name="chart_nav_title">آمار</string>
@@ -8,7 +19,6 @@
     <string name="home_nav_title">خانه</string>
     <string name="username_default">نام کاربری</string>
     <string name="home_report_title"> کل هزینه های  </string>
-    <string name="currency_title">تومان</string>
     <string name="language_setting_title">زبان برنامه</string>
     <string name="theme_setting_title">تم برنامه</string>
     <string name="welcome_text">خوش آمدی</string>
@@ -33,5 +43,20 @@
     <string name="report_monthly">ماهانه</string>
     <string name="report_annually">سالانه</string>
     <string name="range_title">بازه انتخابی</string>
+
+    //HomeScreen
+    <string name="greeting_title">امروز چطور هزینه‌هات رو مدیریت کنیم؟</string>
+    <string name="monthly_balance_title">میزان هزینه های</string>
+    <string name="monthly_budget_title">بودجه ماهانه</string>
+    <string name="last_week_activity">روند هزینه‌ها در 7 روز اخیر</string>
+    <string name="all_invoices_txt">همه فاکتورها</string>
+    <string name="new_invoices_txt">ثبت فاکتور</string>
+
+    //List Screen
+    <string name="my_expenses_txt">هزینه های من</string>
+    <string name="header_desc_txt">بررسی و مدیریت مخارج</string>
+    <string name="monthly_invoices_title">هزینه های</string>
+    <string name="invoices__count_txt">فاکتور ثبت‌شده</string>
+    <string name="search_box_placeholder">جست‌وجوی هزینه...</string>
 
 </resources>

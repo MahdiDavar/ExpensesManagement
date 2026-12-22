@@ -30,9 +30,9 @@ import androidx.glance.text.TextAlign
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import com.mahdidavar.expensesmanagement.R
-import com.mahdidavar.expensesmanagement.feature.budget.model.BudgetWarningType
-import com.mahdidavar.expensesmanagement.utills.NumberFormatter.formatPrice
-import com.mahdidavar.expensesmanagement.utills.byLocate
+import com.mahdidavar.expensesmanagement.core.common.format.NumberFormatter
+import com.mahdidavar.expensesmanagement.core.common.format.NumberFormatter.formatPrice
+import com.mahdidavar.expensesmanagement.feature.budget.domain.model.BudgetWarningType
 import com.mahdidavar.expensesmanagement.widget.action.OpenWidgetAction
 import com.mahdidavar.expensesmanagement.widget.createBudgetProgressBitmap
 import com.mahdidavar.expensesmanagement.widget.domain.ExpenseWidgetState
@@ -86,8 +86,8 @@ fun ExpenseWidgetContent(
             // سربرگ
             Row(
                 modifier = GlanceModifier
-                    .fillMaxWidth() ,
-                 //   .height(76.dp),
+                    .fillMaxWidth(),
+                //   .height(76.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 // تاریخ
@@ -105,7 +105,7 @@ fun ExpenseWidgetContent(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(
-                            text = "${state.currentDate.byLocate()}  ▦",
+                            text = NumberFormatter.formatPersianDigits(state.currentDate),
                             style = TextStyle(
                                 color = ColorProvider(ComposeColor(darkBlue)),
                                 fontSize = 13.sp,

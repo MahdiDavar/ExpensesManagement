@@ -1,5 +1,16 @@
 <resources>
+    // Basic Text
     <string name="app_name">ExpensesManagement</string>
+    <string name="say_hi">Hello </string>
+    <string name="currency_title">$</string>
+    <string name="all_category_title">All</string>
+    <string name="this_month_category_title">This month</string>
+    <string name="this_week_category_title">This week</string>
+    <string name="today_category_title">Today</string>
+    <string name="newest_first_title">Newest</string>
+    <string name="oldest_first_title">Oldest</string>
+    <string name="highest_amount_title">Highest</string>
+    <string name="lowest_amount_title">Lowest</string>
     <string name="setting_nav_title">Setting</string>
     <string name="budget_nav_title">Budget</string>
     <string name="chart_nav_title">Chart</string>
@@ -7,7 +18,6 @@
     <string name="home_nav_title">Home</string>
     <string name="username_default">Username</string>
     <string name="home_report_title">Total Balance</string>
-    <string name="currency_title">Toman</string>
     <string name="language_setting_title">Language</string>
     <string name="theme_setting_title">Theme</string>
     <string name="welcome_text">Welcome</string>
@@ -33,5 +43,19 @@
     <string name="report_annually">Annually</string>
     <string name="range_title">Range</string>
 
+    // HomeScreen
+    <string name="greeting_title">How can I help you today ?</string>
+    <string name="monthly_balance_title">Total Balance in </string>
+    <string name="monthly_budget_title">Monthly Budget</string>
+    <string name="last_week_activity">Your last 7 days Expenses</string>
+    <string name="all_invoices_txt">All Invoices</string>
+    <string name="new_invoices_txt">New Invoice</string>
+
+    //List Screen
+    <string name="my_expenses_txt">My expenses</string>
+    <string name="header_desc_txt">Manage expenses</string>
+    <string name="monthly_invoices_title">Expenses of </string>
+    <string name="invoices__count_txt">Saved invoices</string>
+    <string name="search_box_placeholder">Searching for expenses...</string>
 
 </resources>

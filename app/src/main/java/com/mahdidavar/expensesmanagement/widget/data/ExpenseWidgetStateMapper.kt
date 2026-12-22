@@ -4,8 +4,8 @@ import androidx.datastore.preferences.core.Preferences
 import com.mahdidavar.expensesmanagement.data.local.database.entity.InvoicesEntity
 import com.mahdidavar.expensesmanagement.data.local.database.entity.UserEntity
 import com.mahdidavar.expensesmanagement.feature.budget.presentation.model.BudgetAnalysisResult
-import com.mahdidavar.expensesmanagement.feature.budget.model.BudgetWarningType
-import com.mahdidavar.expensesmanagement.utills.PersianDate
+import com.mahdidavar.expensesmanagement.feature.budget.domain.model.BudgetWarningType
+import com.mahdidavar.expensesmanagement.core.common.date.PersianDate
 import com.mahdidavar.expensesmanagement.widget.domain.ExpenseWidgetState
 import javax.inject.Inject
 
